@@ -6,7 +6,7 @@ import { resolve, dirname, posix } from 'node:path';
 
 const [source,manifest,output] = process.argv.slice(2);
 const { files, build } = JSON.parse(readFileSync(manifest,'utf8'));
-const game=build.startsWith('ZEAL-3D-V3 ');
+const game=build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
 if(game)for(const [path] of entries)assert.ok(!path.startsWith('vendor/')&&(!path.endsWith('.html')||path==='index.html'),path);
 const allowed = /^(?:\.nojekyll|THIRD-PARTY-NOTICES\.txt|(?:index|ar-test|camera-test|cinematic|connectivity|mobile-test|studio|lite)\.html|mobile-probe\.glb|(?:startup|review-ui)\.css|(?:lite-stills|startup-watch)\.js|assets\/[\w-]+-[\w-]{8}\.(?:js|css|woff2|png)|lite-stills\/(?:truck|bus)\.png|vehicles\/(?:interaction\/|cockpits\/|interiors\/)?zeal-[\w-]+\.glb|vendor\/quar\/(?:LICENSE|quar_engine\.js|quar_engine_bg\.wasm))$/;
@@ -48,6 +48,7 @@ for(const [file,bytes] of runtime){
     file.endsWith('.css')?/url\(["']?([^"')]+)/g:/["'](\.\/[\w.-]+\.(?:js|css|woff2|png))["']/g;
   for(const [,href] of text.matchAll(links)){
     if(game&&file==='index.html'&&href==='https://zfcvs.github.io/Zeal_2027/')continue;
+    if(!game&&file==='index.html'&&href==='./?demo=1')continue;
     if(href==='./'||href.startsWith('#')||href.startsWith('data:'))continue;
     assert.doesNotMatch(href,/^(\/|\w+:)/);
     const local=posix.join(posix.dirname(file),href.split(/[?#]/)[0]);

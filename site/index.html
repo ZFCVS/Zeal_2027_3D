@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#000828">
   <title>ZEAL 3D 2027</title>
-  <script type="module" crossorigin src="./assets/index-6nvEfiMe.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-O_gt2GK0.css">
-  <meta name="zeal-build" content="ZEAL-3D-V3 2026-12-27T22:00:45.810Z">
+  <script type="module" crossorigin src="./assets/index-DZl-GxB6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BGrehqLt.css">
+  <meta name="zeal-build" content="ZEAL-3D-V4 2026-12-27T23:47:45.258Z">
 </head>
 <body>
   <div id="ar-display">
@@ -26,7 +26,7 @@
         <div class="instructions">
           <div>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14q0-2 4-2v9q-4 0-4-2zM21 14q0-2-4-2v9q4 0 4-2z"/></svg>
-            <p><strong>Connect your headphones</strong>For the best sound, headphones are recommended.</p>
+            <p><strong>Sound on</strong>Connect your headphones for the full immersive audio experience.</p>
           </div>
           <div>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -41,18 +41,20 @@
       <output id="scan-blocker" hidden></output>
       <p id="status" role="status"></p>
       <div id="preferences">
-        <label for="language">Preferred gameplay language <span>— optional</span></label>
+        <label for="language">Choose your challenge language</label>
         <select id="language">
-          <option value="auto">Use browser language</option>
+          <option selected disabled value="auto">Choose a language</option>
           <option value="ta" lang="ta">தமிழ் — Tamil</option>
           <option value="hi" lang="hi">हिन्दी — Hindi</option>
           <option value="ml" lang="ml">മലയാളം — Malayalam</option>
           <option value="kn" lang="kn">ಕನ್ನಡ — Kannada</option>
           <option value="te" lang="te">తెలుగు — Telugu</option>
-          <option value="en">English</option>
+          <option value="de" lang="de">Deutsch — German</option>
         </select>
         <small id="language-help"></small>
-        <label id="volume-label">Volume <input type="range" min="0" max="1" step=".01" value=".48" id="volume"></label>
+        <label id="volume-label">Volume <input type="range" min="0" max="1" step=".01" value=".67" id="volume"></label>
+        <button id="confirm-drive">Start driving</button>
+        <output id="audio-state"></output>
       </div>
       <div id="ar-actions">
         <p id="ar-cue" role="status" hidden></p>
@@ -80,7 +82,7 @@
       <div class="actions">
         <button id="start">Start 3D</button>
         <button id="change-language" aria-controls="preferences" aria-expanded="false" hidden>Language</button>
-        <button id="place" hidden>Continue here</button>
+        <button id="place" hidden>Confirm area</button>
         <button id="reset-placement" hidden aria-label="Reset size and angle">Reset</button>
         <button id="retry-scan" hidden>Retry AR</button>
         <button id="more-scan" hidden>Keep scanning</button>
@@ -100,6 +102,6 @@
       </details>
     </section>
   </main>
-  </div>
+  </div>
 </body>
 </html>
