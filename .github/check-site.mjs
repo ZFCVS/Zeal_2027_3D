@@ -74,8 +74,68 @@ if(Object.hasOwn(release,'listening')){
   console.log(build,expected.size,'verified listening files');
 }
 
+// Separate V7.5 tests. Only previously cleared takes can enter the drive.
+if (release.voiceTest) {
+  const {drive,listen}=release.voiceTest;
+  assert.ok(drive.build.startsWith('ZEAL-3D-V7.5-TEST '));
+  const folder='v7-5-audio-review', base=resolve(source,folder);
+  assert.ok(!lstatSync(base).isSymbolicLink());
+  const html=readFileSync(resolve(base,'index.html'),'utf8');
+  const manifest=JSON.parse(html.match(/const manifest=(.+?);const media=null;/s)[1]);
+  assert.equal(manifest.version,'V7.5');
+  assert.equal(manifest.rows.length,34);
+  assert.equal(new Set(manifest.rows.map(d=>d.language)).size,9);
+  assert.doesNotMatch(html,/voice_[a-f0-9]{20}|data:audio|github_pat_|-----BEGIN PRIVATE|[A-Z]:[\\/]Users[\\/]/i);
+  const expected=new Set(['index.html']);
+  const approved=new Set(['HI01-B','HI04-B','MR01-B','PA01-B','PA02-B','TE02-A','ML03-B','EN02-B','EN04-B','HIR2-Original','TER1-Original','LEAD01-Original','LEAD02-Original']);
+  let corrections=0;
+  for(const d of manifest.rows){
+    assert.equal(d.scriptStatus,'Approved');
+    if(d.revision)corrections++;
+    for(const t of [...d.takes,...(d.revision?[d.revision]:[])]){
+      const slug=d.id+'-'+t.take;
+      assert.match(slug,/^(?:[A-Z]{2}(?:0[1-4]|R[12])|LEAD0[12])-(?:[A-EN]|Original)$/);
+      assert.match(t.sha256,/^[a-f0-9]{64}$/);
+      assert.equal(t.file,'audio/'+slug+'-'+t.sha256.slice(0,10)+'.wav');
+      assert.equal(t.comments,'');
+      assert.equal(t.inGame,approved.has(slug));
+      assert.equal(t.initial,t.inGame?'Approved':'Pending');
+      assert.equal(t.sha256,listen.files[t.file]);
+      if(t.inGame){
+        const legacy={HIR2:'road/hi/m2',TER1:'road/te/m1',LEAD01:'leadership-wish',LEAD02:'leadership-theme'}[d.id];
+        assert.equal(release.listening.files['audio/'+(legacy||slug)+'.wav'],t.sha256);
+        assert.equal(drive.files[d.id.startsWith('LEAD')?'audio/'+legacy+'.wav':t.file],t.sha256);
+        approved.delete(slug);
+      }
+      const txt=t.file.replace('.wav','.txt');
+      assert.equal(readFileSync(resolve(base,txt),'utf8'),[slug+' · '+d.language,d.line,d.meaning,''].join('\n'));
+      expected.add(t.file);expected.add(txt);
+    }
+  }
+  assert.equal(approved.size,0);
+  assert.equal(corrections,22);
+  assert.equal(expected.size,103);
+  assert.deepEqual(new Set(Object.keys(listen.files)),expected);
+  for(const file of expected){
+    const path=resolve(base,file);
+    assert.equal(realpathSync(path),resolve(realpathSync(base),file));
+    assert.ok(lstatSync(path).isFile());
+    const bytes=readFileSync(path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),listen.files[file]);
+    if(output){
+      const target=resolve(output,folder,file);
+      mkdirSync(dirname(target),{recursive:true});
+      writeFileSync(target,bytes,{flag:'wx'});
+    }
+  }
+  assert.equal(Object.keys(drive.files).filter(p=>p.endsWith('.wav')).length,13);
+  verify(resolve(source,'v7-5-game-review'),drive,output&&resolve(output,'v7-5-game-review'));
+  console.log('Verified V7.5 voice review and approved-only game');
+}
+
 function verify(source, { files, build }, output) {
-const v73=build.startsWith('ZEAL-3D-V7.3 ');
+const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
+const v73=test||build.startsWith('ZEAL-3D-V7.3 ');
 const v7=v73||build.startsWith('ZEAL-3D-V7 ');
 const game=v7||build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
@@ -108,6 +168,14 @@ const approvedGameAssets = {
   "audio/road/te/f2.wav": "60469aeed98cdc111e3873cdbe512e28afe03df00abc22bfb92ea28c1c08bffb",
   "audio/road/te/m1.wav": "9f5b2f8de7929e147dae57c03f7bf2f27b56998fa401bbc280f74d1b440ad186"
 };
+if(test){
+  assert.equal(build,release.voiceTest.drive.build);
+  for(const key of Object.keys(approvedGameAssets))if(key.startsWith('audio/road/'))delete approvedGameAssets[key];
+  for(const [name,hash] of entries)if(/^audio\/[A-Z]{2}(?:0[1-4]|R[12])-(?:[AB]|Original)-[0-9a-f]{10}\.wav$/.test(name)){
+    assert.equal(hash,release.voiceTest.listen.files[name]);
+    approvedGameAssets[name]=hash;
+  }
+}
 if(v73){
   const fleet=entries.filter(([path])=>/^assets\/zeal-fleet-[\w-]{8}\.webp$/.test(path));
   assert.equal(fleet.length,1);
