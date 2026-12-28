@@ -14,8 +14,16 @@ if (Object.hasOwn(release, 'review')) {
   verify(resolve(source, 'v7-review'), release.review, output && resolve(output, 'v7-review'));
 }
 
+if (Object.hasOwn(release, 'desktopAudio')) {
+  assert.ok(release.build.startsWith('ZEAL-3D-V4 '));
+  assert.ok(release.review?.build.startsWith('ZEAL-3D-V7 '));
+  assert.ok(release.desktopAudio.build.startsWith('ZEAL-3D-V7.3 '));
+  verify(resolve(source,'v7-3-review'),release.desktopAudio,output && resolve(output,'v7-3-review'));
+}
+
 function verify(source, { files, build }, output) {
-const v7=build.startsWith('ZEAL-3D-V7 ');
+const v73=build.startsWith('ZEAL-3D-V7.3 ');
+const v7=v73||build.startsWith('ZEAL-3D-V7 ');
 const game=v7||build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
 if(game)for(const [path] of entries)assert.ok(!path.startsWith('vendor/')&&(!path.endsWith('.html')||path==='index.html'),path);
@@ -47,8 +55,23 @@ const approvedGameAssets = {
   "audio/road/te/f2.wav": "60469aeed98cdc111e3873cdbe512e28afe03df00abc22bfb92ea28c1c08bffb",
   "audio/road/te/m1.wav": "9f5b2f8de7929e147dae57c03f7bf2f27b56998fa401bbc280f74d1b440ad186"
 };
+if(v73){
+  Object.assign(approvedGameAssets,{
+  "audio/road/en/f1.wav": "b762c86071c11d3dc538703939edd241a05ec99b74c8d7f8d5a13b149273acaa",
+  "audio/road/en/f2.wav": "ca5dcb457d0d49d9f7f0ef93806e7c9043ec3f66113206ade86542dbd00a68df",
+  "audio/road/en/m1.wav": "dcc680b64a390a82405590f960df2854d9a7af216cf868b9d650de9710acc3d6",
+  "audio/road/en/m2.wav": "21c09d392b6d9651587fd8b9b08d7f2902427bcfb003ffb440924a9a00eee639",
+  "audio/road/pa/f1.wav": "685a0eabe01aea654841c996c87b5e5583ca56dd0fb3d317a45dd2bbf27216f9",
+  "audio/road/pa/f2.wav": "0e3cb96868ff5bad23f7a31afa39067e2ed958afcf2da57824dbb095133b3225",
+  "audio/road/pa/m1.wav": "60f4e837adce259890223f6de5fda92dff116300f0e4a4edd6275b9c50948dce",
+  "audio/road/pa/m2.wav": "55db99bcd9a45fb4f9bcb3bad5ac343ef171eacbe0bbecbbcb3ba2c735450ff9"
+});
+  const fleet=entries.filter(([path])=>/^assets\/zeal-fleet-[\w-]{8}\.webp$/.test(path));
+  assert.equal(fleet.length,1);
+  approvedGameAssets[fleet[0][0]]='0652bc3b87f3ef1fdb48d7d65418a0c5e2a18740fab6e3ca7ab47446b3d720de';
+}
 if(v7){
-  for(const key of Object.keys(approvedGameAssets))if(key.startsWith('audio/road/'))delete approvedGameAssets[key];
+  if(!v73)for(const key of Object.keys(approvedGameAssets))if(key.startsWith('audio/road/'))delete approvedGameAssets[key];
   const gallery={
     "axle": "95ea2343a6b1a8dd28b9a850aac1943ed775990472066ede08b05dec92827642",
     "clutch": "497d5a9faec8ce7b01abedee562b87e5034d91ae20355746cc7034455812d33e",
