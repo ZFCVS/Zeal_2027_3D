@@ -5,13 +5,23 @@ import { createHash } from 'node:crypto';
 import { resolve, dirname, posix } from 'node:path';
 
 const [source,manifest,output] = process.argv.slice(2);
-const { files, build } = JSON.parse(readFileSync(manifest,'utf8'));
-const game=build.startsWith('ZEAL-3D-V4 ');
+const release = JSON.parse(readFileSync(manifest,'utf8'));
+verify(source, release, output);
+if (Object.hasOwn(release, 'review')) {
+  assert.ok(release.build.startsWith('ZEAL-3D-V4 '));
+  assert.ok(release.review.build.startsWith('ZEAL-3D-V7 '));
+  assert.ok(!Object.hasOwn(release.review, 'review'));
+  verify(resolve(source, 'v7-review'), release.review, output && resolve(output, 'v7-review'));
+}
+
+function verify(source, { files, build }, output) {
+const v7=build.startsWith('ZEAL-3D-V7 ');
+const game=v7||build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
 if(game)for(const [path] of entries)assert.ok(!path.startsWith('vendor/')&&(!path.endsWith('.html')||path==='index.html'),path);
 const allowed = /^(?:\.nojekyll|THIRD-PARTY-NOTICES\.txt|(?:index|ar-test|camera-test|cinematic|connectivity|mobile-test|studio|lite|spatial-review|spatial-xr8)\.html|mobile-probe\.glb|(?:startup|review-ui)\.css|(?:lite-stills|startup-watch)\.js|assets\/[\w-]+-[\w-]{8}\.(?:js|css|woff2|png)|lite-stills\/(?:truck|bus)\.png|vehicles\/(?:interaction\/|cockpits\/|interiors\/)?zeal-[\w-]+\.glb|vendor\/quar\/(?:LICENSE|quar_engine\.js|quar_engine_bg\.wasm)|vendor\/xr8\/(?:LICENSE|xr\.js|xr-slam\.js))$/;
 // Only the reviewed campaign exports are eligible for the 3D artifact.
-const voices = {
+const approvedGameAssets = {
   "audio/leadership-theme.wav": "5fd7a72e0a887504428ec009e1132a75c2db61eafac884662d93990bfa0b0602",
   "audio/leadership-wish.wav": "a56bdcac9c8ab69f822b7bef57de0b65005cc7dcfeef5c022fa7061bac605df7",
   "audio/road/de/f1.wav": "86bc0951a4a6a700b15e5fef28790fa49052f41fff9c7f1dec817d93eb2c165c",
@@ -37,7 +47,26 @@ const voices = {
   "audio/road/te/f2.wav": "60469aeed98cdc111e3873cdbe512e28afe03df00abc22bfb92ea28c1c08bffb",
   "audio/road/te/m1.wav": "9f5b2f8de7929e147dae57c03f7bf2f27b56998fa401bbc280f74d1b440ad186"
 };
-if(game)for(const [file,digest] of Object.entries(voices))assert.equal(files[file],digest,file);
+if(v7){
+  for(const key of Object.keys(approvedGameAssets))if(key.startsWith('audio/road/'))delete approvedGameAssets[key];
+  const gallery={
+    "axle": "95ea2343a6b1a8dd28b9a850aac1943ed775990472066ede08b05dec92827642",
+    "clutch": "497d5a9faec8ce7b01abedee562b87e5034d91ae20355746cc7034455812d33e",
+    "maxx": "043a6936ec96207111ec247b79b58188322799cec9e1614332a897a525bd4dc2",
+    "scroll": "6269ab7e0ea7f6d572582567fa784e8a4673d191c60110c77a3b1ac9674df1a3",
+    "tebs": "0d6e4a60ebd193367bd7ad243c2eac2d20ce9afaca54306ec0de215279b2de7f",
+    "traxon": "fa7393a81deb017c0f946ba42576cdcc128b2281faa23ad47ae323c0511bb913"
+};
+  for(const [product,hash] of Object.entries(gallery)){
+    const matches=entries.filter(([name])=>name.startsWith('assets/'+product+'-')&&name.endsWith('.webp'));
+    assert.equal(matches.length,1,product);
+    const [[file,digest]]=matches;
+    assert.match(file,/^assets\/[a-z]+-[\w-]{8}\.webp$/);
+    assert.equal(digest,hash,file);
+    approvedGameAssets[file]=hash;
+  }
+}
+if(game)for(const [file,digest] of Object.entries(approvedGameAssets))assert.equal(files[file],digest,file);
 const xr8 = {
   'vendor/xr8/LICENSE':'ed166ff1e5002cd7557f2c595a2398b092e76481070e6bc3b253e51517f3ae61',
   'vendor/xr8/xr.js':'b3973936862f4cb77ae32d24f253d8a0e8b1de4fa2a0cf688833742889ee829d',
@@ -50,7 +79,7 @@ if (files['spatial-xr8.html'] || Object.keys(files).some(file=>file.startsWith('
 assert.ok(!lstatSync(source).isSymbolicLink());
 const runtime = new Map();
 for (const [file,digest] of entries) {
-  if(!game||!Object.hasOwn(voices,file))assert.match(file,allowed);
+  if(!game||!Object.hasOwn(approvedGameAssets,file))assert.match(file,allowed);
   const path=resolve(source,file);
   assert.equal(realpathSync(path),resolve(realpathSync(source),file));
   assert.ok(lstatSync(path).isFile());
@@ -84,9 +113,9 @@ for(const [file,bytes] of runtime){
   assert.doesNotMatch(text,/sourceMappingURL=|-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_|ghp_[A-Za-z0-9]{30,}|[A-Z]:[\\/]Users[\\/]/i);
   if(game&&file.endsWith('.js'))assert.doesNotMatch(text,/getUserMedia\s*\(|\.requestSession\s*\(/);
   const links=file.endsWith('.html')?/ (?:src|href)="([^"]+)"/g:
-    file.endsWith('.css')?/url\(["']?([^"')]+)/g:/["'](\.\/[\w.-]+\.(?:js|css|woff2|png))["']/g;
+    file.endsWith('.css')?/url\(["']?([^"')]+)/g:/["'](\.\/[\w.-]+\.(?:js|css|woff2|png|webp))["']/g;
   for(const [,href] of text.matchAll(links)){
-    if(game&&file==='index.html'&&href==='https://zfcvs.github.io/Zeal_2027/')continue;
+    if(game&&!v7&&file==='index.html'&&href==='https://zfcvs.github.io/Zeal_2027/')continue;
     if(file==='spatial-review.html'&&href==='https://zfcvs.github.io/Zeal_2027_3D/')continue;
     if(!game&&file==='index.html'&&href==='./?demo=1')continue;
     if(href==='./'||href.startsWith('#')||href.startsWith('data:'))continue;
@@ -104,3 +133,4 @@ if(output){
   }
 }
 console.log(build, runtime.size, 'verified files');
+}
