@@ -56,16 +56,6 @@ const approvedGameAssets = {
   "audio/road/te/m1.wav": "9f5b2f8de7929e147dae57c03f7bf2f27b56998fa401bbc280f74d1b440ad186"
 };
 if(v73){
-  Object.assign(approvedGameAssets,{
-  "audio/road/en/f1.wav": "b762c86071c11d3dc538703939edd241a05ec99b74c8d7f8d5a13b149273acaa",
-  "audio/road/en/f2.wav": "ca5dcb457d0d49d9f7f0ef93806e7c9043ec3f66113206ade86542dbd00a68df",
-  "audio/road/en/m1.wav": "dcc680b64a390a82405590f960df2854d9a7af216cf868b9d650de9710acc3d6",
-  "audio/road/en/m2.wav": "21c09d392b6d9651587fd8b9b08d7f2902427bcfb003ffb440924a9a00eee639",
-  "audio/road/pa/f1.wav": "685a0eabe01aea654841c996c87b5e5583ca56dd0fb3d317a45dd2bbf27216f9",
-  "audio/road/pa/f2.wav": "0e3cb96868ff5bad23f7a31afa39067e2ed958afcf2da57824dbb095133b3225",
-  "audio/road/pa/m1.wav": "60f4e837adce259890223f6de5fda92dff116300f0e4a4edd6275b9c50948dce",
-  "audio/road/pa/m2.wav": "55db99bcd9a45fb4f9bcb3bad5ac343ef171eacbe0bbecbbcb3ba2c735450ff9"
-});
   const fleet=entries.filter(([path])=>/^assets\/zeal-fleet-[\w-]{8}\.webp$/.test(path));
   assert.equal(fleet.length,1);
   approvedGameAssets[fleet[0][0]]='0652bc3b87f3ef1fdb48d7d65418a0c5e2a18740fab6e3ca7ab47446b3d720de';
