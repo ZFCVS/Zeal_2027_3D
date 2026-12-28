@@ -21,6 +21,59 @@ if (Object.hasOwn(release, 'desktopAudio')) {
   verify(resolve(source,'v7-3-review'),release.desktopAudio,output && resolve(output,'v7-3-review'));
 }
 
+// The listening room has a separate allowlist. Never copy a voice into the employee application.
+if(Object.hasOwn(release,'listening')){
+  assert.ok(release.build.startsWith('ZEAL-3D-V4 '));
+  const {build,files}=release.listening;
+  assert.equal(build,'ZEAL-3D-V7.4-AUDIO');
+  const folder='v7-4-audio-review';
+  const base=resolve(source,folder);
+  assert.ok(!lstatSync(base).isSymbolicLink());
+  const page=readFileSync(resolve(base,'index.html'),'utf8');
+  const match=page.match(/const manifest=(.+?);const media=null;/s);
+  assert.ok(match);
+  const data=JSON.parse(match[1]);
+  assert.equal(data.version,'V7.4');
+  assert.equal(data.candidates.length,30);
+  assert.equal(data.archive.length,25);
+  assert.deepEqual(data.references.map(r=>r.id),['HIR2','TER1','LEAD01','LEAD02']);
+  assert.deepEqual(data.pending.map(r=>r.id),['MLR1']);
+  const expected=new Set(['index.html']);
+  for(const row of [...data.candidates,...data.references,...data.pending]){
+    assert.ok(!data.archive.some(r=>r.id===row.id));
+    for(const take of row.takes){
+      assert.ok(!expected.has(take.file));
+      if(data.candidates.includes(row)){
+        assert.match(row.id,/^[A-Z]{2}0[1-4]$/);
+        assert.match(take.take,/^[AB]$/);
+        assert.equal(take.file,'audio/'+row.id+'-'+take.take+'.wav');
+        assert.equal(take.recordingStatus,'Awaiting listening review');
+      }else{
+        const originals={HIR2:'road/hi/m2',TER1:'road/te/m1',LEAD01:'leadership-wish',LEAD02:'leadership-theme',MLR1:'road/ml/m1'};
+        assert.equal(take.file,'audio/'+originals[row.id]+'.wav');
+        assert.equal(take.sha256,release.desktopAudio.files[take.file]);
+      }
+      assert.equal(files[take.file],take.sha256);
+      expected.add(take.file);
+    }
+  }
+  assert.deepEqual(new Set(Object.keys(files)),expected);
+  for(const path of expected){
+    const file=resolve(base,path);
+    assert.equal(realpathSync(file),resolve(realpathSync(base),path));
+    assert.ok(lstatSync(file).isFile());
+    const bytes=readFileSync(file);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),files[path]);
+    if(path.endsWith('.wav'))assert.equal(bytes.toString('ascii',0,4),'RIFF');
+    if(output){
+      const dest=resolve(output,folder,path);
+      mkdirSync(dirname(dest),{recursive:true});
+      writeFileSync(dest,bytes,{flag:'wx'});
+    }
+  }
+  console.log(build,expected.size,'verified listening files');
+}
+
 function verify(source, { files, build }, output) {
 const v73=build.startsWith('ZEAL-3D-V7.3 ');
 const v7=v73||build.startsWith('ZEAL-3D-V7 ');
