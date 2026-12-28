@@ -9,11 +9,48 @@ const { files, build } = JSON.parse(readFileSync(manifest,'utf8'));
 const game=build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
 if(game)for(const [path] of entries)assert.ok(!path.startsWith('vendor/')&&(!path.endsWith('.html')||path==='index.html'),path);
-const allowed = /^(?:\.nojekyll|THIRD-PARTY-NOTICES\.txt|(?:index|ar-test|camera-test|cinematic|connectivity|mobile-test|studio|lite)\.html|mobile-probe\.glb|(?:startup|review-ui)\.css|(?:lite-stills|startup-watch)\.js|assets\/[\w-]+-[\w-]{8}\.(?:js|css|woff2|png)|lite-stills\/(?:truck|bus)\.png|vehicles\/(?:interaction\/|cockpits\/|interiors\/)?zeal-[\w-]+\.glb|vendor\/quar\/(?:LICENSE|quar_engine\.js|quar_engine_bg\.wasm))$/;
+const allowed = /^(?:\.nojekyll|THIRD-PARTY-NOTICES\.txt|(?:index|ar-test|camera-test|cinematic|connectivity|mobile-test|studio|lite|spatial-review|spatial-xr8)\.html|mobile-probe\.glb|(?:startup|review-ui)\.css|(?:lite-stills|startup-watch)\.js|assets\/[\w-]+-[\w-]{8}\.(?:js|css|woff2|png)|lite-stills\/(?:truck|bus)\.png|vehicles\/(?:interaction\/|cockpits\/|interiors\/)?zeal-[\w-]+\.glb|vendor\/quar\/(?:LICENSE|quar_engine\.js|quar_engine_bg\.wasm)|vendor\/xr8\/(?:LICENSE|xr\.js|xr-slam\.js))$/;
+// Only the reviewed campaign exports are eligible for the 3D artifact.
+const voices = {
+  "audio/leadership-theme.wav": "5fd7a72e0a887504428ec009e1132a75c2db61eafac884662d93990bfa0b0602",
+  "audio/leadership-wish.wav": "a56bdcac9c8ab69f822b7bef57de0b65005cc7dcfeef5c022fa7061bac605df7",
+  "audio/road/de/f1.wav": "86bc0951a4a6a700b15e5fef28790fa49052f41fff9c7f1dec817d93eb2c165c",
+  "audio/road/de/f2.wav": "c422e41f0796dee32a6864f987d16bdae3cecb043982c505427743a1fda09535",
+  "audio/road/de/m1.wav": "947d465743de3a9aee1d4afeb828633605e9c2ad1500c50254015df2081fef96",
+  "audio/road/de/m2.wav": "a87a6b018b989d860c5078bdeb1d26253317b0467ad41da5c7614608514df291",
+  "audio/road/hi/f1.wav": "5b7c0f240a689e0ae7a7fe44a403e46345ea108bdf70016b3709e34c3088168b",
+  "audio/road/hi/f2.wav": "8af7952f8f64214af5df6d06248412bfad4cf0d8b51db11bd2c1c451394200f8",
+  "audio/road/hi/m1.wav": "0adedd6758f1943b13d3258c3a2ee02c9da6c334a3151e8f53b436df0c5c87ed",
+  "audio/road/hi/m2.wav": "c867041efdc1cb48260372a2b2ed7523170fc03846594450c536d2bdc07b8e87",
+  "audio/road/kn/f1.wav": "0978a97729ce467d9a32cee49f96be6726bbaa9a01d8f11360adf4acbf584889",
+  "audio/road/kn/f2.wav": "af81630cb5e19a662b650ce00684f90d086af72ecf12128ea820328291a54526",
+  "audio/road/kn/m1.wav": "a640a621d1a3a218967e6e747c82a512376f992a9205ce4da9eefa10024d8327",
+  "audio/road/kn/m2.wav": "16cb9ee779ebf0867e0f257e657d28e0b97366fe96f785be3b1af32c51275c76",
+  "audio/road/ml/f1.wav": "b0969398082a9304886b7d540620d746983603199a529ac9e78978ef7efd64ca",
+  "audio/road/ml/f2.wav": "f646c4bc62f7e8af82451d24781751981c17faea13a91b73ba9bd2ba4ae25207",
+  "audio/road/ml/m1.wav": "942a456dbc0fdb23a9dc05d4d51457b304207534b8a881902bcd6372dd7c1e1d",
+  "audio/road/ta/f1.wav": "f6a63a3526eec3e5fe2e7fb3d2408845901fb7910352873b1f04df0c00ffe559",
+  "audio/road/ta/f2.wav": "80ffc74172c6f91556bcce42b6242a66e6d5a9058c47623026c8edb98935809f",
+  "audio/road/ta/m1.wav": "ac1a9ef69b32985ce7b6285735ef2e92f1138993d27c1369ce03ee1dd61c233c",
+  "audio/road/ta/m2.wav": "44c3147fe5759bd42636887240f61123853777591fb4f5abf0dff1b48c6d0da8",
+  "audio/road/te/f1.wav": "ad3150aaee89788c56699dc8f212488cbf6b18143eb53a3f7921fd058ad16334",
+  "audio/road/te/f2.wav": "60469aeed98cdc111e3873cdbe512e28afe03df00abc22bfb92ea28c1c08bffb",
+  "audio/road/te/m1.wav": "9f5b2f8de7929e147dae57c03f7bf2f27b56998fa401bbc280f74d1b440ad186"
+};
+if(game)for(const [file,digest] of Object.entries(voices))assert.equal(files[file],digest,file);
+const xr8 = {
+  'vendor/xr8/LICENSE':'ed166ff1e5002cd7557f2c595a2398b092e76481070e6bc3b253e51517f3ae61',
+  'vendor/xr8/xr.js':'b3973936862f4cb77ae32d24f253d8a0e8b1de4fa2a0cf688833742889ee829d',
+  'vendor/xr8/xr-slam.js':'398f675c920892afd4521d5196df2b6b8a1b8a90b6a5c749cf5ad1a6e0a85270',
+};
+if (files['spatial-xr8.html'] || Object.keys(files).some(file=>file.startsWith('vendor/xr8/'))){
+  assert.ok(files['spatial-xr8.html']);
+  for(const [file,digest] of Object.entries(xr8))assert.equal(files[file],digest,file);
+}
 assert.ok(!lstatSync(source).isSymbolicLink());
 const runtime = new Map();
 for (const [file,digest] of entries) {
-  assert.match(file,allowed);
+  if(!game||!Object.hasOwn(voices,file))assert.match(file,allowed);
   const path=resolve(source,file);
   assert.equal(realpathSync(path),resolve(realpathSync(source),file));
   assert.ok(lstatSync(path).isFile());
@@ -41,6 +78,8 @@ for(const key of ['assets/zf-white-', 'assets/ZFPrometo_W_Lt-', 'assets/ZFPromet
 }
 for(const [file,bytes] of runtime){
   if(!/\.(html|js|css)$/.test(file))continue;
+  // These unmodified third-party files are checked against the publisher archive hashes.
+  if(Object.hasOwn(xr8,file))continue;
   const text=bytes.toString('utf8');
   assert.doesNotMatch(text,/sourceMappingURL=|-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_|ghp_[A-Za-z0-9]{30,}|[A-Z]:[\\/]Users[\\/]/i);
   if(game&&file.endsWith('.js'))assert.doesNotMatch(text,/getUserMedia\s*\(|\.requestSession\s*\(/);
@@ -48,6 +87,7 @@ for(const [file,bytes] of runtime){
     file.endsWith('.css')?/url\(["']?([^"')]+)/g:/["'](\.\/[\w.-]+\.(?:js|css|woff2|png))["']/g;
   for(const [,href] of text.matchAll(links)){
     if(game&&file==='index.html'&&href==='https://zfcvs.github.io/Zeal_2027/')continue;
+    if(file==='spatial-review.html'&&href==='https://zfcvs.github.io/Zeal_2027_3D/')continue;
     if(!game&&file==='index.html'&&href==='./?demo=1')continue;
     if(href==='./'||href.startsWith('#')||href.startsWith('data:'))continue;
     assert.doesNotMatch(href,/^(\/|\w+:)/);
