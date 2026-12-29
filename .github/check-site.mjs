@@ -290,7 +290,7 @@ if(test){
   }
 }
 if(coast||v78){
-  if(v782)approvedGameAssets['audio/collect-zeal.mp3']='97dc6eb75062ff2e8005437348914a55ce8b9ab6b673e72117ff641c59738c9d';
+  if(v782)approvedGameAssets['audio/collect-zeal-paced.mp3']='04fb41efb2d26fe81efc6d032f4275ae6d80ceb55790fa0c2de10c481348450e';
   if(v782)approvedGameAssets['audio/steel-run.mp3']='a51cc9a3c2602c21f916c8de3ef1a0fcc19fc4e9d210fd9510009cec7ff12da5';
   assert.equal(build,v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
