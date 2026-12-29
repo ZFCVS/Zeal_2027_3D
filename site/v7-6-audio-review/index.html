@@ -1,0 +1,2954 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'">
+<title>ZEAL 2027 · Final voice review</title><style>:root{font:16px/1.45 system-ui,"Nirmala UI",sans-serif;color:#10294a;background:#edf3f9;--blue:#005bbb;--ink:#071b42;--line:#cedce9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+.shell{width:min(1160px,94%);margin:auto}
+header{background:linear-gradient(115deg,#071940 25%,#004285);color:white;padding:1.6rem 0 2.2rem}
+.top,.actions,.takehead,.info,footer{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.top,footer{justify-content:space-between}
+.top{letter-spacing:.13em;font-size:.75rem;font-weight:700}
+.top span:first-child{font-size:1.15rem;font-weight:900;letter-spacing:.035em}
+.top b{color:#5de1ff}
+h1{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.045em;margin-top:.8rem}
+header p{color:#deefff;max-width:50rem}
+#counts{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:1.5rem}
+#counts div{border-left:2px solid #50dfff;padding-left:.75rem;font-size:.79rem;color:#d5e6ff}
+#counts b{display:block;color:#fff;font-size:1.65rem;line-height:1.2}
+.tools,article,details{padding:1.15rem;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #14375d06}
+.tools{margin-top:-.95rem}
+.controls,.takes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:.8rem}
+label{display:block;font-weight:650;font-size:.83rem;color:#364e68;min-width:0}
+button,select,textarea{font:inherit;font-size:.91rem;border-radius:9px;border:1px solid #bbcfe2;color:var(--ink);background:#fff;min-height:44px;padding:.55rem .85rem;max-width:100%}
+select,textarea{min-width:0;display:block;width:100%;margin-top:.25rem;font-weight:400;font-size:1rem}
+button,summary{font-weight:650;cursor:pointer}
+.actions{margin-top:.85rem}
+button:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #309ffa;outline-offset:2px}
+button.primary,button.play{color:white;background:var(--blue);border-color:var(--blue)}
+button:disabled{cursor:default;opacity:.5}
+#reset{margin-left:auto;color:#8e3232}
+#notice,footer,small,.meaning,.notes{color:#47607b;font-size:.87rem}
+#notice,.notes{margin-top:.65rem}
+h2{font-size:1.35rem;letter-spacing:-.02em;margin:1.7rem 0 .75rem}
+article,details{margin-bottom:.9rem}
+.info{font-size:.82rem;color:#38516d}
+.info strong{color:var(--blue);letter-spacing:.06em}
+.pill{border-radius:6px;background:#e8f1ff;color:#164886;font-size:.77rem;padding:.22rem .52rem;font-weight:650}
+.approved,[data-act=accept][aria-pressed=true]{background:#d8f6e7;color:#006548;border-color:#5db895}
+.rejected,[data-act=reject][aria-pressed=true]{background:#ffdedb;color:#932121;border-color:#ba4444}
+.pending{background:#fff1cc;color:#795000}
+[data-act=prefer][aria-pressed=true]{background:#08295e;color:#fff}
+h3{font-size:1.32rem;margin:.7rem 0 .25rem;line-height:1.5}
+.direction{font-size:.95rem;margin-top:.65rem}
+.takes{grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));align-items:stretch;margin-top:1rem}
+.take{border:1px solid var(--line);border-radius:12px;background:#f6faff;padding:.9rem;min-width:0}
+.take[data-selected=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.takehead{justify-content:space-between}
+.take small{display:block;margin:.3rem 0}
+.take .actions{gap:.4rem;margin:.5rem 0}
+.take button{font-size:.86rem;padding:.5rem .7rem}
+.take textarea{min-height:3.8rem;resize:vertical}
+progress{width:100%;accent-color:var(--blue);height:.55rem}
+details p{padding:.7rem 0;border-top:1px solid var(--line)}
+summary{padding:.35rem}
+footer{padding:1.5rem 0 3rem}
+@media(max-width:760px){
+ #counts{grid-template-columns:repeat(3,1fr);row-gap:.9rem}
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+ #reset{margin:0}.tools,article,details{padding:.85rem}
+ .tools .actions{display:grid;grid-template-columns:1fr 1fr}
+ button,select{padding:.45rem .5rem}
+ .take .actions button{flex:1 1 auto}
+ .takes{grid-template-columns:1fr}.top{font-size:.65rem}
+ h3{font-size:1.16rem}header p{font-size:.9rem}
+}
+@media(max-width:390px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}#counts div{font-size:.73rem;padding-left:.4rem}}
+
+@media(max-width:760px){header{padding:1rem 0 1.7rem}#counts{margin-top:.75rem}.tools .actions{gap:.4rem}.controls{gap:.45rem}.top{letter-spacing:.08em}.tools{padding:.7rem}.controls select{font-size:1rem}h2{margin-top:1rem}.takehead{gap:.35rem}}
+
+#counts{grid-template-columns:repeat(6,minmax(0,1fr))}
+#counts div{padding-left:.45rem}
+#list{margin-top:1rem}
+.take.new{background:#ecf7ff;border-color:#82c7fb}
+blockquote{margin:.65rem 0;padding:.55rem .75rem;border-left:3px solid #20b5ed;background:white;font-size:.91rem;white-space:pre-wrap;overflow-wrap:anywhere}
+[data-active=true]{box-shadow:inset 0 0 0 2px #0066ba}
+.takehead span{overflow-wrap:anywhere}
+#bar{position:sticky;bottom:0;background:#071b42;color:white;padding:.6rem;z-index:1;box-shadow:0 -4px 12px #071b4222}
+#bar .shell{display:flex;gap:.55rem;align-items:center;justify-content:space-between}
+#bar select{margin:0;width:auto;max-width:45%;padding:.4rem}
+#bar span{font-size:.85rem}
+#bar button{padding:.5rem}
+@media(max-width:950px){#counts{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.tools .controls{grid-template-columns:1fr}.take{padding:.65rem}#bar span{font-size:.75rem}}
+.actions a{color:#0056a5;padding:.4rem} details{margin-block:.6rem} summary{cursor:pointer} </style></head>
+<body><header><div class="shell">
+<div class="top"><span>ZEAL <b>2027</b></span><span>3D &nbsp; / &nbsp; V7.6 &nbsp; / &nbsp; LISTENING TEST</span></div>
+<h1>Final voice review</h1><p>Compare each road reaction with its original. New takes stay out of the game until approved. Listen for controlled anger, clear words and natural local phrasing. Accept a take before marking it preferred.</p>
+<div id="counts"></div></div></header>
+<main class="shell">
+<section class="tools"><div class="controls">
+<label>Language<select id="language"><option value="">All 9 languages</option></select></label>
+<label>Show<select id="category"><option value="new">New takes awaiting approval</option><option value="">All recordings</option><option>Previously approved</option><option>Accepted with comments</option><option>Rejected and replaced</option><option>Pending</option><option>Angry collision performances</option><option>Requires replacement</option><option>Unresolved comments</option><option>Final approved</option><option>Final rejected</option><option>Preferred</option></select></label>
+<label>Jump to line<select id="jump"></select></label>
+<button id="reset">Reset review</button></div>
+<div class="actions"><button class="primary" id="json">Download JSON</button><button id="txt">Download text</button><button id="copy">Copy JSON</button><button id="plain">Copy text</button></div>
+<details><summary>Show private V7.5 comments</summary><label>Open the original ZEAL-V75-decisions.json on this device. It stays in this tab.<input type="file" id="previous" accept=".json"></label></details><p id="notice" role="status"></p><textarea id="manual" readonly hidden aria-label="Copy manually"></textarea>
+</section>
+<div id="list"></div>
+<footer>Private review only. Export before changing browsers. No votes are sent to the game.<button id="top">Back to top ↑</button></footer>
+</main>
+<div id="bar"><div class="shell"><span id="now" role="status">Ready to listen</span><select aria-label="Playback mix" id="mix"><option value="">Clean voice</option><option value="game">In-game audio mix</option></select><button id="stop">Stop</button></div></div>
+<script>const manifest={
+  "version": "V7.6",
+  "rows": [
+    {
+      "id": "TA01",
+      "language": "Tamil",
+      "line": "தம்பி, இது ரோடு... ரேஸ் டிராக் இல்ல!",
+      "meaning": "Brother, this is a road, not a race track!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.73,
+          "sha256": "9f0cd7ccff2ff7146484d0d03ea20880a2ef08929efe03667b73a4a4eeff0206",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TA01-A-9f0cd7ccff.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.67,
+          "sha256": "ae0fd8a5e180900f931c842445d964b9e2dd230f8ed924b5163180cd3423e220",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TA01-C-ae0fd8a5e1.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 741d127d",
+        "sha256": "373fe4a89e8d793f913bda32d6fa6cdb3e98eb77ce7e4225f71d4601ea21d9f4",
+        "duration": 2.63,
+        "file": "audio/TA01-Street-373fe4a89e.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "TA02",
+      "language": "Tamil",
+      "line": "என்ன மாப்ள, பறக்கப் போறியா?",
+      "meaning": "Hey buddy, are you planning to fly?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2,
+          "sha256": "5ffc44e743c90e6ef3f1f7058ae0985db74b10ad89d1d435fa5015944a545e3b",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TA02-C-5ffc44e743.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 741d127d",
+        "sha256": "a10c196517a936af922ce3a790632d9f5da02540ae7bf0ba8ac0258aa363b613",
+        "duration": 2.0,
+        "file": "audio/TA02-Street-a10c196517.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "HI01",
+      "language": "Hindi",
+      "line": "क्या बॉस, रेस लगी है क्या?",
+      "meaning": "What’s up, boss, is there a race on?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.09,
+          "sha256": "5adf2e988b331594d4d6ff9837ec265e56b35a6702577090d19f81400fcb309f",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/HI01-B-5adf2e988b.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "D",
+          "duration": 2.07,
+          "sha256": "9e939a73f9fd30ee50355bb1136c9e605b79a34dcce0842fc3f03e7114a684f4",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/HI01-D-9e939a73f9.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": null,
+      "priorReplacement": false
+    },
+    {
+      "id": "HI02",
+      "language": "Hindi",
+      "line": "भाई, इतनी जल्दी किधर?",
+      "meaning": "Brother, where are you off to in such a hurry?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "D",
+          "duration": 1.9,
+          "sha256": "584a6bf9e5513f6250e23331341b87d7bc706ded70384c40e7cf2ba8388f2207",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/HI02-D-584a6bf9e5.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": null,
+      "priorReplacement": false
+    },
+    {
+      "id": "HI03",
+      "language": "Hindi",
+      "line": "बॉस, गाड़ी है, रॉकेट नहीं!",
+      "meaning": "Boss, it’s a car, not a rocket!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.11,
+          "sha256": "ff3aa4d232ca1cd5456bac109fc7abbe18785d30cac55a3e7ecff080c0f84c7a",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/HI03-C-ff3aa4d232.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": null,
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 645fd574",
+        "sha256": "a6a04c88acbd29660eae4b9c77161f37c072040140ab17ef145a861df0c0da5b",
+        "duration": 2.07,
+        "file": "audio/HI03-Street-a6a04c88ac.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "HI04",
+      "language": "Hindi",
+      "line": "क्या भाई, पिक्चर का स्टंट चल रहा है?",
+      "meaning": "What’s this, brother, a movie stunt?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.61,
+          "sha256": "bbe783242e7fd952620aeae63f748e3c955ba6ebf18176f4ac926db611ca2012",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/HI04-B-bbe783242e.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "E",
+          "duration": 2.5,
+          "sha256": "e67ee6c2eec52aee59271f4d136976a8ceb6a0b94228e3e3a2cc736382f89876",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/HI04-E-e67ee6c2ee.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": null,
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 645fd574",
+        "sha256": "5f45d241b0983c87c721bca29126ebc032441b4d9eab24a5d8b8b0d37edb4c8f",
+        "duration": 2.59,
+        "file": "audio/HI04-Street-5f45d241b0.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "MR01",
+      "language": "Marathi",
+      "line": "भाऊ, गाडी आहे, विमान नाही!",
+      "meaning": "Brother, it’s a vehicle, not an aeroplane!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.41,
+          "sha256": "cbda18621b7abef60c8705af21ee5dbba998d906fe071d1dcce97b57243728c6",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/MR01-B-cbda18621b.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "D",
+          "duration": 2.19,
+          "sha256": "cd678a39a64bc0e94b16d5b2dcca5547db3a25a5e9229050577ee9e0c91b18d9",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/MR01-D-cd678a39a6.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "D",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 970d6bc6",
+        "sha256": "983325d63e3b7ea0fd52a30758c68b2223194b226a34c58542164228d15e61ba",
+        "duration": 1.63,
+        "file": "audio/MR01-Street-983325d63e.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "MR02",
+      "language": "Marathi",
+      "line": "काय भाऊ, रेस लावली आहे का?",
+      "meaning": "Hey brother, are we racing?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "E",
+          "duration": 2.27,
+          "sha256": "3f6ceb8c84a9b8c99421b73827950508d379319dcda8dfd7746c57090e1f10f9",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/MR02-E-3f6ceb8c84.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "E",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 970d6bc6",
+        "sha256": "b229c66fdbd85b13f8f082852b6aa9c55410ce9c6f9089c2066fc057a5adb93c",
+        "duration": 2.26,
+        "file": "audio/MR02-Street-b229c66fdb.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "PA01",
+      "language": "Punjabi",
+      "line": "ਓ ਭਾਜੀ, ਰੇਸ ਲੱਗੀ ਆ ਕੀ?",
+      "meaning": "Hey brother, is there a race on?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.07,
+          "sha256": "96a8493bbc139e3a5e3fe4f10df3c3c8dfefabe5be6d1c5e25e14fc104f0cc37",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/PA01-B-96a8493bbc.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "B",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 42b75eda",
+        "sha256": "ac43384671c289390a0768585bb7a447a754a311fb381477078b23a77b9ce80f",
+        "duration": 2.09,
+        "file": "audio/PA01-Street-ac43384671.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "PA02",
+      "language": "Punjabi",
+      "line": "ਓ ਬਾਈ, ਐਨੀ ਕਾਹਲੀ ਕਾਹਦੀ ਐ?",
+      "meaning": "Hey brother, what’s the hurry?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.2,
+          "sha256": "2fbce733ec513d8a6140781ff469ebe544bfd54f2f2cd83f5721c0fef6f1793f",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/PA02-B-2fbce733ec.wav",
+          "inGame": true
+        },
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.01,
+          "sha256": "1cb8986bbf1d25bd9f4352668996d43f42858718c46d3bbd59f1ba29a44b7845",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/PA02-C-1cb8986bbf.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": "B",
+      "priorPreferred": null,
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 42b75eda",
+        "sha256": "1ab5f47be10fa3720daf3477cb415380d28d99d3efd2a0886eeb13c794cfb984",
+        "duration": 2.08,
+        "file": "audio/PA02-Street-1ab5f47be1.wav",
+        "inGame": false
+      },
+      "limitation": "B is the only approval without a correction request. No user preference was recorded."
+    },
+    {
+      "id": "PA03",
+      "language": "Punjabi",
+      "line": "ਓ ਵੀਰੇ, ਗੱਡੀ ਆ, ਜਹਾਜ਼ ਨਹੀਂ!",
+      "meaning": "Brother, it’s a vehicle, not an aeroplane!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.32,
+          "sha256": "20a745826d971434b8b5a280b1c921ba8ac03d3c631980a34053e6e423109f3f",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/PA03-C-20a745826d.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 42b75eda",
+        "sha256": "188871e2d188b1344199dd7f1cbaa583451ea2fc9d23ac71e1c418384f331ca9",
+        "duration": 2.48,
+        "file": "audio/PA03-Street-188871e2d1.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "TE01",
+      "language": "Telugu",
+      "line": "ఏంది భాయ్, సినిమా షూటింగా?",
+      "meaning": "What’s this, brother, a movie shoot?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.2,
+          "sha256": "dfb4c03fbd2e35ed180abe5946121d67c2b1d581bd1135d32f36b189e5740737",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TE01-C-dfb4c03fbd.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 2362f8c3",
+        "sha256": "53f2e6916ae2b5023fdc3f9886a608735ed8fce8ec1a5b5264e7e68f2fedf88d",
+        "duration": 2.23,
+        "file": "audio/TE01-Street-53f2e6916a.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "TE02",
+      "language": "Telugu",
+      "line": "అన్నా, బండి ఇది... రాకెట్ కాదు!",
+      "meaning": "Brother, it’s a vehicle, not a rocket!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.36,
+          "sha256": "5986b4aec2b8e8e5ecaf90868a90d0fd474f1eb6901403107d9deb31b92fcdef",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TE02-A-5986b4aec2.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "D",
+          "duration": 2.33,
+          "sha256": "75441cd393112edbea4d8703e3bf7aa6cb6249b718d0379a6156c7d640d4b8d4",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TE02-D-75441cd393.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "D",
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 2362f8c3",
+        "sha256": "65e78015441e9b3007c1b39cfac3597af354978a254016b7c414d76281b19917",
+        "duration": 2.4,
+        "file": "audio/TE02-Street-65e7801544.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "TE03",
+      "language": "Telugu",
+      "line": "ఏంటి అన్నా, అంత తొందర?",
+      "meaning": "Brother, what’s the hurry?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 1.87,
+          "sha256": "e20306aafb04d29894a753a5afb8597ef9fb41e32c7a70d009de2b55754574d7",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TE03-C-e20306aafb.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 2362f8c3",
+        "sha256": "66c2e50424c46604885a712968713a70c0c46bde9d030ede72cc55ae77865441",
+        "duration": 1.85,
+        "file": "audio/TE03-Street-66c2e50424.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "TE04",
+      "language": "Telugu",
+      "line": "భాయ్, బ్రేక్ కూడా ఉందిగా!",
+      "meaning": "Brother, there’s a brake too!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.49,
+          "sha256": "c199c5b718fdfa41d11264243c46634ecad89bff377cccb3d08aef19094b0346",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TE04-B-c199c5b718.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "N",
+          "duration": 2.58,
+          "sha256": "f8dfcde7e5b9c9ea10c9d6f403ede53907593106026dc9e551ab94299f9d3d1a",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TE04-N-f8dfcde7e5.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "N",
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 2362f8c3",
+        "sha256": "f74cb37933223a747d68c671380e6a3d13bb2a117816fe9520fb5991ccacfcfd",
+        "duration": 2.37,
+        "file": "audio/TE04-Street-f74cb37933.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "KN01",
+      "language": "Kannada",
+      "line": "ಏನ್ ಗುರು, ರೇಸ್ ಮಾಡ್ತಿದ್ದೀಯಾ?",
+      "meaning": "Hey mate, are you racing?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.145,
+          "sha256": "2d6a3aa548e514f82e6272ec25c69f2e80edc8d307e33bf70f01128d4f7588fa",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/KN01-A-2d6a3aa548.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "D",
+          "duration": 2.23,
+          "sha256": "4e42262946b86c6fa89de1f38305b8cf9977739669aeff7634495b1d3b6eb1b2",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/KN01-D-4e42262946.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "D",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 464ded06",
+        "sha256": "385021e3e00a50821ed7b7eff6948d4a736fed6f44b75e2f7160453b37ac9400",
+        "duration": 2.38,
+        "file": "audio/KN01-Street-385021e3e0.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "KN02",
+      "language": "Kannada",
+      "line": "ಗುರು, ಗಾಡಿ ಇದು... ರಾಕೆಟ್ ಅಲ್ಲ!",
+      "meaning": "Mate, it’s a vehicle, not a rocket!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.31,
+          "sha256": "66942f96c99d759ccade78e1e84fa804df1c8769316a59d11b4c7ae5385f72af",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/KN02-C-66942f96c9.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false
+    },
+    {
+      "id": "KN03",
+      "language": "Kannada",
+      "line": "ಏನ್ ಮಗಾ, ಅಷ್ಟು ಅರ್ಜೆಂಟ್ ಏನು?",
+      "meaning": "Buddy, what’s so urgent?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.48,
+          "sha256": "35b5ce5ce51f3071ecb92105b6cdc9882437401b36e979528f98282b4e8fb30d",
+          "decision": "Pending",
+          "initial": "Pending",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/KN03-B-35b5ce5ce5.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.15,
+          "sha256": "36ff2c0ec537f2e0a4f4533255e2808e11abe25a0e427823935c79dad390b913",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/KN03-C-36ff2c0ec5.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false
+    },
+    {
+      "id": "KN04",
+      "language": "Kannada",
+      "line": "ಗುರು, ಬ್ರೇಕ್ ಕೂಡ ಇದೆ ಕಣೋ!",
+      "meaning": "Mate, you have brakes too!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.44,
+          "sha256": "73c6cd4d36b9c14e0763322fff7dcc9c54bc59190e4a4cf5037d771bb315ad39",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/KN04-A-73c6cd4d36.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.11,
+          "sha256": "0dec893916cd2aa00a8613a5fd112cba005bdf4b7b2146d291d2e691b1a68db8",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/KN04-C-0dec893916.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false
+    },
+    {
+      "id": "ML01",
+      "language": "Malayalam",
+      "line": "എന്താ ചേട്ടാ, റേസാണോ?",
+      "meaning": "What’s this, brother, a race?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 1.96,
+          "sha256": "98be0ab6f1f0b639ab019034c46fdf916408d97d798912c2e4da035c2d1646be",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/ML01-C-98be0ab6f1.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false
+    },
+    {
+      "id": "ML02",
+      "language": "Malayalam",
+      "line": "ചേട്ടാ, വണ്ടിയാ... റോക്കറ്റല്ല!",
+      "meaning": "Brother, it’s a vehicle, not a rocket!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.36,
+          "sha256": "0f0a4a05da884217ceeac575b886f94c7c4e6381522baead2fd654d349c201d4",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/ML02-A-0f0a4a05da.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.27,
+          "sha256": "b91da92ec94bb08051ca8315db5075f36404f18a8b1481d41617cca5bf52e667",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/ML02-C-b91da92ec9.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false
+    },
+    {
+      "id": "ML03",
+      "language": "Malayalam",
+      "line": "എന്താ മോനേ, ഇത്ര ധൃതി?",
+      "meaning": "Son, what’s the rush?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.14,
+          "sha256": "75313a4048d8643925491d805cc498617cedd6cfd9d753aa37418dfcc098fd9b",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/ML03-B-75313a4048.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.5",
+          "take": "C",
+          "duration": 2.05,
+          "sha256": "1bccc29c2a6529206de588bb59874e339b7fcc612c106f61229c82ddc99bfc76",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/ML03-C-1bccc29c2a.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "C",
+      "priorReplacement": false
+    },
+    {
+      "id": "ML04",
+      "language": "Malayalam",
+      "line": "ചേട്ടാ, ബ്രേക്കൊക്കെ ഉണ്ടല്ലോ!",
+      "meaning": "Brother, you do have brakes!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.5",
+          "take": "D",
+          "duration": 1.97,
+          "sha256": "c1b7886bf062215133314a3c3af2b015ee6e48c108e22ae7bf196685766aa555",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/ML04-D-c1b7886bf0.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "D",
+      "priorReplacement": false
+    },
+    {
+      "id": "EN01",
+      "language": "English",
+      "line": "Boss, is this Formula One?",
+      "meaning": "Boss, is this Formula One?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.04,
+          "sha256": "e0e73cf6fd5ed5b2f58153e46e408d9a2dbc6b27236f9fd61bc84568bbbe17c0",
+          "decision": "Rejected",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/EN01-A-e0e73cf6fd.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": null,
+      "priorReplacement": true,
+      "correction": "Replacement · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 3ee53af9",
+        "sha256": "ab566eae824138bfb84f2a2e95be4085ae4fc3582f58c506785a86be62cc524d",
+        "duration": 2.15,
+        "file": "audio/EN01-Street-ab566eae82.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "EN02",
+      "language": "English",
+      "line": "Brother, it's a truck, not a rocket!",
+      "meaning": "Brother, it's a truck, not a rocket!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.45,
+          "sha256": "a4b50e28b051959a9ba3279741f1e894032ba25dce4104cf38eb0f5f6c297f7d",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/EN02-A-a4b50e28b0.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.4,
+          "sha256": "ec67b861b1aeb566546d5c2fbd993dad63c901c52ce508064569b5ad2506d483",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/EN02-B-ec67b861b1.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "B",
+      "priorReplacement": false
+    },
+    {
+      "id": "EN04",
+      "language": "English",
+      "line": "Are we driving or shooting an action movie?",
+      "meaning": "Are we driving or shooting an action movie?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.55,
+          "sha256": "b14b989706ffb088b48edda5329a1038d21bfbee6a80cc55ec9d78a052f0031b",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/EN04-A-b14b989706.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.63,
+          "sha256": "7fa1bf848739527db597fdf3d669a6564cd79775f5367c30a500d879bb0a7a42",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Road reaction",
+          "file": "audio/EN04-B-7fa1bf8487.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "B",
+      "priorReplacement": false
+    },
+    {
+      "id": "DE01",
+      "language": "German",
+      "line": "Na, ist das hier ein Rennen?",
+      "meaning": "Well, is this a race?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.76,
+          "sha256": "dac9b137f461769829c118b16c38b83b769a7438cd3f1085e65b3e076ea1483c",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/DE01-A-dac9b137f4.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.42,
+          "sha256": "03f1828fcdbcfb1be8d0aa4b54a1603b837efa7c87aa5ad3376b8ddb84047c56",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/DE01-B-03f1828fcd.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "B",
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · f33da95a",
+        "sha256": "43da1810beb8b1c0d3ba7efc1436ac5032ff880fda8e2d21b70622f64745de46",
+        "duration": 2.04,
+        "file": "audio/DE01-Street-43da1810be.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "DE02",
+      "language": "German",
+      "line": "Das ist ein Fahrzeug, keine Rakete!",
+      "meaning": "It’s a vehicle, not a rocket!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.49,
+          "sha256": "94d22d85d6d4d5890a0b8e3b66d0099f827a9b49743ba51354cfd6625fb40414",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/DE02-A-94d22d85d6.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.53,
+          "sha256": "c94059e6940fc0065f33d58625f27a2006a33bda64815db98582d7cc25d03e8a",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/DE02-B-c94059e694.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "B",
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · f33da95a",
+        "sha256": "6c8b28b15cec8382138f0e16462a76c16f7a4523c7227830764e0e125ae021e1",
+        "duration": 2.38,
+        "file": "audio/DE02-Street-6c8b28b15c.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "DE03",
+      "language": "German",
+      "line": "Na, hast du's so eilig?",
+      "meaning": "Well, are you in that much of a hurry?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 1.91,
+          "sha256": "5feea431e9ebe2c0fadb565d7e7b290ee4271ab2b12368f73e17e7af47203be1",
+          "decision": "Rejected",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/DE03-A-5feea431e9.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": null,
+      "priorReplacement": true,
+      "correction": "Replacement · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · f33da95a",
+        "sha256": "f051b6bd382c65f30d5ff306468c3bb94bdeac529b07919a25aefafcd2776730",
+        "duration": 1.87,
+        "file": "audio/DE03-Street-f051b6bd38.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "DE04",
+      "language": "German",
+      "line": "Die Bremse ist nicht nur Deko!",
+      "meaning": "The brake isn’t just for decoration!",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "A",
+          "duration": 2.36,
+          "sha256": "d9dbdd568f4b3342a4942d4f0ef06788ccd40ffdc1d0cf3503270def026920c4",
+          "decision": "Rejected",
+          "initial": "Rejected",
+          "flagged": false,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/DE04-A-d9dbdd568f.wav",
+          "inGame": false
+        },
+        {
+          "version": "V7.4",
+          "take": "B",
+          "duration": 2.48,
+          "sha256": "e63afdfb48a9e8458bea6acd439a348ac07f66a02c733db6296af48598a4540e",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/DE04-B-e63afdfb48.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "B",
+      "priorReplacement": false,
+      "correction": "Retake · Major impact. Sharp onset and emphatic reprimand.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · f33da95a",
+        "sha256": "a750cc97114f7aaa544cf4f35949dd89acf26e354281d3574314f38d84ae267f",
+        "duration": 2.27,
+        "file": "audio/DE04-Street-a750cc9711.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "HIR2",
+      "language": "Hindi",
+      "line": "भाई, ब्रेक छुट्टी पे है क्या?",
+      "meaning": "Is your brake on holiday?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "Original",
+          "duration": 2.148,
+          "sha256": "c867041efdc1cb48260372a2b2ed7523170fc03846594450c536d2bdc07b8e87",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": false,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/HIR2-Original-c867041efd.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": null,
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 645fd574",
+        "sha256": "ac029e4c9376a3f08d850cd99b12104da46350e5642b4ec97a1ce71104e5277b",
+        "duration": 1.63,
+        "file": "audio/HIR2-Street-ac029e4c93.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "TER1",
+      "language": "Telugu",
+      "line": "ఏంటి బాసూ, బ్రేకులు లేవా?",
+      "meaning": "Boss, where are the brakes?",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "Original",
+          "duration": 2.236,
+          "sha256": "9f5b2f8de7929e147dae57c03f7bf2f27b56998fa401bbc280f74d1b440ad186",
+          "decision": "Approved",
+          "initial": "Reference",
+          "flagged": true,
+          "priorPreferred": true,
+          "preferred": false,
+          "voice": "Road reaction",
+          "file": "audio/TER1-Original-9f5b2f8de7.wav",
+          "inGame": false
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "Original",
+      "priorReplacement": false,
+      "correction": "Retake · Minor impact. Irritated questioning and sharper stress.",
+      "revision": {
+        "take": "Street",
+        "version": "V7.6",
+        "initial": "Pending",
+        "decision": "Pending",
+        "preferred": false,
+        "voice": "Sound · male · 2362f8c3",
+        "sha256": "caf7a231303e20ea3b16fc09ab571ad0606c6ad7d288363e42e748ac96048cec",
+        "duration": 2.41,
+        "file": "audio/TER1-Street-caf7a23130.wav",
+        "inGame": false
+      }
+    },
+    {
+      "id": "LEAD01",
+      "language": "English",
+      "line": "Wish you a Happy New Year 2027.",
+      "meaning": "Wish you a Happy New Year 2027.",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "Original",
+          "duration": 2.836,
+          "sha256": "a56bdcac9c8ab69f822b7bef57de0b65005cc7dcfeef5c022fa7061bac605df7",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Leadership",
+          "file": "audio/LEAD01-Original-a56bdcac9c.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "Original",
+      "priorReplacement": false
+    },
+    {
+      "id": "LEAD02",
+      "language": "English",
+      "line": "Let's leap forward with Zeal.",
+      "meaning": "Let's leap forward with Zeal.",
+      "scriptStatus": "Approved",
+      "takes": [
+        {
+          "version": "V7.4",
+          "take": "Original",
+          "duration": 2.044,
+          "sha256": "5fd7a72e0a887504428ec009e1132a75c2db61eafac884662d93990bfa0b0602",
+          "decision": "Approved",
+          "initial": "Approved",
+          "flagged": false,
+          "priorPreferred": true,
+          "preferred": true,
+          "voice": "Leadership",
+          "file": "audio/LEAD02-Original-5fd7a72e0a.wav",
+          "inGame": true
+        }
+      ],
+      "recommended": null,
+      "priorPreferred": "Original",
+      "priorReplacement": false
+    }
+  ],
+  "comparisons": {
+    "TA01": [
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/TA01-B.wav",
+        "duration": 2.75,
+        "sha256": "5f976f0df953676d504b71a550fdf88a5fbd88930e23d63b02888db4abff4296",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "TA02": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/TA02-A.wav",
+        "duration": 2.34,
+        "sha256": "178c73264d87352be5da2976ef90e1e7fed8fc2c323c899f66f1579e64a6b06b",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/TA02-B.wav",
+        "duration": 2.43,
+        "sha256": "239245ebf98c070dd09d2ff87632e2c15f9f609a5fdb45d8320926345af59ff2",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "HI01": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/HI01-A.wav",
+        "duration": 2.15,
+        "sha256": "8768a3e7c023b05cb88f4a27b5d9f21c5cfdd65a222d700736c69afaf6519f72",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "HI02": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/HI02-A.wav",
+        "duration": 2.01,
+        "sha256": "33ee1f15e80040181adb9118abffba862202d7b3f9744c06550b013481434a31",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/HI02-B.wav",
+        "duration": 2.1,
+        "sha256": "41ff753b787579ece96ef76a655f199ec7b67e092f11cf4d8d8854fa889c0b29",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "HI03": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/HI03-A.wav",
+        "duration": 2.42,
+        "sha256": "c94503687fbf66cbc25781498eb29bbbc0b48f0326bae890d2d2e16db5810155",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/HI03-B.wav",
+        "duration": 2.52,
+        "sha256": "2e5a37186fc5c753874ed5aa50baa6003cd8292a51096ddd3f8a354afcf10a6c",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "HI04": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/HI04-A.wav",
+        "duration": 2.56,
+        "sha256": "3bc5fb651af15eba6a65e56d2f00c4a93abfd4ab03d505562d7be6b05ec12982",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "MR01": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/MR01-A.wav",
+        "duration": 2.47,
+        "sha256": "441cc64045ec891d41d1a5877826478cfec2c92b00df9444a32a69cbe5315c3c",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "MR02": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/MR02-A.wav",
+        "duration": 2.48,
+        "sha256": "352054df0aedd217e33f738031ac8a1912e729abe26414b24e8efb983a5efbe1",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/MR02-B.wav",
+        "duration": 2.49,
+        "sha256": "f9f6705f40c1183bfecbdd24d28607544ceb6377d633dddaaf7c7c8d0a24f234",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "PA01": [],
+    "PA02": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/PA02-A.wav",
+        "duration": 2.18,
+        "sha256": "68840089e83482ca52c679cc56f09018b99bc16c402a628df30e67f459a03558",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "PA03": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/PA03-A.wav",
+        "duration": 2.39,
+        "sha256": "2bdc76106479de0c95dc37d195c689efdd4b95294a76e800decaa8e55cf9ab25",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/PA03-B.wav",
+        "duration": 2.4,
+        "sha256": "4ef79c31674c7af9202f92db9182e35a4856cdac177067c3891381d5786dc75b",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "TE01": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/TE01-A.wav",
+        "duration": 2.22,
+        "sha256": "4fd43f866a929d0fa462d8dd617bd05437780420539c51957dfa357b3c24f15a",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/TE01-B.wav",
+        "duration": 2.22,
+        "sha256": "b6d36c60864576c9a5d8bffd6bdcab048eb32c40467caae5f71e7da5ae1a4fe7",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "TE02": [
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/TE02-B.wav",
+        "duration": 2.38,
+        "sha256": "b9621bbe27f7295ae9859dc04f9b44f6e9b99bbf548ef050682a7600bee63e52",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "TE03": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/TE03-A.wav",
+        "duration": 2,
+        "sha256": "3727ed9529155e63abfd24c9de98a47d4c4bff85f9918813942e7095cb632eba",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "TE04": [],
+    "KN01": [],
+    "KN02": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/KN02-A.wav",
+        "duration": 2.42,
+        "sha256": "7efe4cba373cbd13328d4e20625bb0ebad5f2ee1618343a58ec956a14dde4d51",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/KN02-B.wav",
+        "duration": 2.47,
+        "sha256": "42436dc8fef3a190e55e0d71694d8c65e103faa96b1ed7a51148e2a69acad765",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "KN03": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/KN03-A.wav",
+        "duration": 2.49,
+        "sha256": "09cae29ea1a68f44e51813e4c2a8c951eea50c0ddfcc5b6a4c6a849a0bdbb2f6",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "KN04": [
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/KN04-B.wav",
+        "duration": 2.48,
+        "sha256": "72f7f43355fa994616d39e870fd04dd81455eabfc1d77721a61e0ba2589664b2",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "ML01": [
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/ML01-B.wav",
+        "duration": 2.49,
+        "sha256": "6911be3e91479c198db97bad50f10789806427dc164c26946b9a8bccd6a37e9f",
+        "decision": "Approved",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "ML02": [
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/ML02-B.wav",
+        "duration": 2.5,
+        "sha256": "564f9906603918f9cb953b0d2b064ea3718cf87f4412ae693666c66d4bb01aae",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "ML03": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/ML03-A.wav",
+        "duration": 2.23,
+        "sha256": "fe70cf4c013245fd4b5b2c05cc030dbd2c5e72cc027b3c7e7d86aa329d35165f",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "ML04": [
+      {
+        "version": "V7.4",
+        "take": "A",
+        "file": "../v7-4-audio-review/audio/ML04-A.wav",
+        "duration": 2.4,
+        "sha256": "3a4cd0b92cd5ed7020a6a7840edee021aa4676f6ddb946d2bbcb106f7c4b2d37",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      },
+      {
+        "version": "V7.4",
+        "take": "B",
+        "file": "../v7-4-audio-review/audio/ML04-B.wav",
+        "duration": 2.39,
+        "sha256": "86eb34483a1b9ea4bf2ad6eb342a01f9f5003bcf2ba95e315708d52ab4146289",
+        "decision": "Reference",
+        "initial": "Reference",
+        "voice": "Comparison only"
+      }
+    ],
+    "EN01": [],
+    "EN02": [],
+    "EN04": [],
+    "DE01": [],
+    "DE02": [],
+    "DE03": [],
+    "DE04": [],
+    "HIR2": [],
+    "TER1": [],
+    "LEAD01": [],
+    "LEAD02": []
+  },
+  "comments": 21,
+  "previous": {
+    "Rejected": 17,
+    "preferred": 26,
+    "Approved": 33,
+    "Pending": 1
+  },
+  "source": "5fee7a753c2e87febdaec75e3929b5bf804f708d56a270404bc919de2abcb255",
+  "ballot": "55a536ef1ade16948e0d5c9b3e34b610faa9d6111f54d36c45336a8c0d9ee03b"
+};const media=null;
+const game = '3d' === '3d';
+function report(key, status, detail) {
+    if (game) document.dispatchEvent(new CustomEvent('zeal:sound', {
+        detail: {
+            key,
+            status,
+            detail: String(detail ?? '')
+        }
+    }));
+}
+const recordings = {};
+if (game) {
+    for (const language of [
+        'de',
+        'ta',
+        'hi',
+        'kn',
+        'ml',
+        'te'
+    ]){
+        for (const id of [
+            'm1',
+            'm2',
+            'f1',
+            'f2'
+        ]){
+            if ((language === 'ml' || language === 'te') && id === 'm2') continue;
+            const key = 'road/' + language + '/' + id;
+            recordings[key] = './audio/' + key + '.wav';
+        }
+    }
+    for (const key of [
+        'leadership-wish',
+        'leadership-theme'
+    ])recordings[key] = './audio/' + key + '.wav';
+}
+if (false && [
+    'localhost',
+    '127.0.0.1',
+    '[::1]'
+].includes(location.hostname) && new URLSearchParams(location.search).get('voiceReview') === '1') {
+    for (const cue of [
+        'leadership-wish',
+        'leadership-theme'
+    ])recordings[cue] = '/references/leadership/ZEAL-2027-review-v2/' + cue + '.wav';
+    for (const locale of [
+        'ta',
+        'hi',
+        'ml',
+        'kn',
+        'te',
+        'de'
+    ])for (const cue of [
+        'm1',
+        'm2',
+        'f1',
+        'f2'
+    ]){
+        if ((locale === 'ml' || locale === 'te') && cue === 'm2') continue;
+        const key = 'road/' + locale + '/' + cue;
+        recordings[key] = '/references/' + key + '.wav';
+    }
+}
+class Soundscape {
+    speech;
+    duck;
+    master;
+    channels;
+    noise;
+    engine;
+    bus = false;
+    road;
+    roadGain;
+    engineTone;
+    airTone;
+    trafficTone;
+    engineVehicle;
+    lastGear = 1;
+    shiftUntil = 0;
+    limiter;
+    wind;
+    pass;
+    pan;
+    music;
+    muted = false;
+    dialogueLevel = 1;
+    lines = new Map();
+    speaker;
+    roadSpeaker;
+    preloadRoad(language) {
+        for (const cue of [
+            'm1',
+            'm2',
+            'f1',
+            'f2'
+        ])this.loadTake('road/' + language + '/' + cue, 2.6);
+    }
+    preloadGreeting() {
+        this.loadTake('leadership-wish', 2.9);
+        this.loadTake('leadership-theme', 2.7);
+    }
+    loadTake(key, limit) {
+        const file = recordings[key];
+        if (!file || this.samples.has(key)) return;
+        const url = new URL(file, document.baseURI);
+        if (url.origin !== location.origin) return;
+        const { signal } = this.abort;
+        report(key, 'loading');
+        const sample = fetch(url, {
+            signal,
+            mode: 'same-origin'
+        }).then((res)=>{
+            if (!res.ok) throw Error('HTTP ' + res.status);
+            return res.arrayBuffer();
+        }).then((bytes)=>this.ctx.decodeAudioData(bytes));
+        this.samples.set(key, sample);
+        void sample.then((buffer)=>{
+            if (signal.aborted) return;
+            if (buffer.duration > limit || !buffer.length) throw Error('Unexpected duration');
+            this.lines.set(key, buffer);
+            report(key, 'decoded', buffer.duration.toFixed(3));
+        }).catch((error)=>{
+            this.samples.delete(key);
+            if (!signal.aborted) report(key, 'error', error);
+        });
+    }
+    roadChannel;
+    leadershipChannel;
+    points;
+    payoffChannel;
+    monitor;
+    level() {
+        const tap = this.monitor;
+        if (!tap) return 0;
+        const pcm = new Float32Array(tap.fftSize);
+        tap.getFloatTimeDomainData(pcm);
+        return Math.sqrt(pcm.reduce((sum, x)=>sum + x * x, 0) / pcm.length);
+    }
+    prepare(language) {
+        this.preloadRoad(language);
+        this.preloadGreeting();
+    }
+    samples = new Map();
+    abort = new AbortController();
+    ctx;
+    constructor(ctx){
+        this.ctx = ctx;
+        this.master = ctx.createGain();
+        this.master.gain.value = .67;
+        this.limiter = ctx.createDynamicsCompressor();
+        this.limiter.threshold.value = -12;
+        this.limiter.ratio.value = 6;
+        this.limiter.attack.value = .004;
+        this.duck = ctx.createGain();
+        const presence = ctx.createBiquadFilter();
+        presence.type = 'peaking';
+        presence.frequency.value = 840;
+        presence.Q.value = .64;
+        presence.gain.value = 2.1;
+        const trim = ctx.createBiquadFilter();
+        trim.type = 'highpass';
+        trim.frequency.value = 45;
+        this.duck.connect(this.master).connect(trim).connect(presence).connect(this.limiter).connect(ctx.destination);
+        const effects = ctx.createGain(), score = ctx.createGain(), dialogue = ctx.createGain();
+        effects.connect(this.duck);
+        score.connect(this.duck);
+        dialogue.connect(this.master);
+        const channel = (target = game ? effects : this.duck)=>{
+            const g = ctx.createGain();
+            g.connect(target);
+            return g;
+        };
+        this.channels = {
+            collision: channel(),
+            collection: channel(),
+            cinematic: channel(),
+            environment: channel(),
+            traffic: channel(),
+            engine: channel(),
+            effects: channel(),
+            dialogue: channel(),
+            music: channel(game ? score : this.duck)
+        };
+        const { signal } = this.abort;
+        if (game) {
+            document.addEventListener('zeal:mix', (e)=>{
+                const settings = e.detail;
+                this.dialogueLevel = settings.mute ? 0 : settings.dialogue;
+                if (!this.dialogueLevel && (this.speech || this.roadSpeaker)) this.stopVoice();
+                for (const [node, key] of [
+                    [
+                        score,
+                        'music'
+                    ],
+                    [
+                        effects,
+                        'effects'
+                    ],
+                    [
+                        dialogue,
+                        'dialogue'
+                    ],
+                    [
+                        this.master,
+                        'master'
+                    ]
+                ]){
+                    node.gain.cancelScheduledValues(ctx.currentTime);
+                    node.gain.value = settings.mute && key === 'master' ? 0 : settings[key];
+                }
+            }, {
+                signal
+            });
+            document.addEventListener('zeal:pause', (e)=>{
+                if (e.detail) {
+                    if (this.speech) window.speechSynthesis.pause();
+                    void ctx.suspend().catch(()=>{});
+                } else {
+                    if (this.speech) window.speechSynthesis.resume();
+                    void ctx.resume().catch(()=>{});
+                }
+            }, {
+                signal
+            });
+            const speechChannel = ()=>{
+                const node = ctx.createGain();
+                node.gain.value = 1.24;
+                node.connect(dialogue);
+                return node;
+            };
+            this.roadChannel = speechChannel();
+            this.leadershipChannel = speechChannel();
+            this.points = channel();
+            this.payoffChannel = ctx.createGain();
+            this.payoffChannel.connect(this.channels.music);
+            if (new URLSearchParams(location.search).has('audioReview')) {
+                this.monitor = ctx.createAnalyser();
+                this.monitor.fftSize = 2048;
+                this.limiter.connect(this.monitor);
+            }
+            document.getElementById('ar-display')?.addEventListener('zeal:language', ()=>{
+                this.stopVoice();
+                this.preloadRoad(document.getElementById('ar-display').dataset.language ?? '');
+            }, {
+                signal
+            });
+        }
+        document.addEventListener('zeal:audio-cue', this.receive, {
+            signal
+        });
+        document.addEventListener('zeal:road-voice', (event)=>{
+            const { language, line, role, key, fallback } = event.detail;
+            this.say(language, line, role, key, fallback);
+        }, {
+            signal
+        });
+        document.addEventListener('zeal:vehicle-audio-motion', (event)=>{
+            const speed = event.detail.speed;
+            if (this.engine) this.motor(750 + Math.min(speed * 115, 1100), speed);
+        }, {
+            signal
+        });
+        document.addEventListener('visibilitychange', ()=>{
+            if (ctx.state === 'closed' || game && document.querySelector('#driving[data-paused]')) return;
+            if (document.hidden) {
+                this.stopVoice();
+                void ctx.suspend().catch(()=>{});
+            } else void ctx.resume().catch(()=>{});
+        }, {
+            signal
+        });
+        if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+        const slider = document.querySelector('#volume');
+        if (slider) {
+            this.master.gain.value = +slider.value;
+            slider.addEventListener('input', ()=>{
+                this.master.gain.setTargetAtTime(+slider.value, ctx.currentTime, .025);
+                if (+slider.value === 0) this.stopVoice();
+            }, {
+                signal
+            });
+        }
+    }
+    say(language, line, role, key, fallback) {
+        if (this.master.gain.value < .01 || this.dialogueLevel === 0 || document.hidden) return;
+        if (game && (this.roadSpeaker || this.speaker || this.ctx.state !== 'running')) return;
+        this.stopVoice();
+        const buffer = key?.startsWith('road/' + language + '/') ? this.lines.get(key) : undefined;
+        if (buffer) {
+            const speaker = this.roadSpeaker = this.ctx.createBufferSource();
+            speaker.buffer = buffer;
+            speaker.connect(this.roadChannel ?? this.master);
+            this.duck.gain.setTargetAtTime(game ? .18 : .34, this.ctx.currentTime, .016);
+            speaker.onended = ()=>{
+                speaker.disconnect();
+                if (this.roadSpeaker !== speaker) return;
+                this.roadSpeaker = undefined;
+                report(key, 'ended');
+                this.duck.gain.setTargetAtTime(1, this.ctx.currentTime, .11);
+            };
+            speaker.start(this.ctx.currentTime + (game ? .09 : 0));
+            report(key, 'playing');
+            return;
+        }
+        if (game) {
+            report(key || 'guidance', 'caption');
+            return;
+        }
+        if (!('speechSynthesis' in window)) {
+            report('guidance', 'caption');
+            return;
+        }
+        const voices = speechSynthesis.getVoices().filter((v)=>v.localService && v.lang.toLowerCase().split(/[-_]/)[0] === language);
+        const voice = (role === 'f' ? voices[1] : undefined) ?? voices[0];
+        if (!voice) {
+            if (game && fallback && language !== 'en') return this.say('en', fallback);
+            report('guidance', 'caption', language);
+            return;
+        }
+        const phrase = this.speech = new SpeechSynthesisUtterance(line);
+        phrase.voice = voice;
+        phrase.lang = voice.lang;
+        phrase.rate = role ? line.includes('?') ? 1.035 : 1.09 : language === 'de' ? 1.02 : 1.04;
+        phrase.pitch = role === 'f' ? 1.07 : role === 'm' ? .95 : 1;
+        phrase.volume = Math.min(1, this.dialogueLevel * this.master.gain.value * 1.35);
+        phrase.onstart = ()=>{
+            report("guidance", "playing", voice.lang);
+            if (this.speech === phrase) this.duck.gain.setTargetAtTime(game ? .18 : .34, this.ctx.currentTime, .02);
+        };
+        phrase.onend = phrase.onerror = ()=>{
+            if (this.speech !== phrase) return;
+            this.speech = undefined;
+            this.duck.gain.setTargetAtTime(1, this.ctx.currentTime, .12);
+        };
+        speechSynthesis.speak(phrase);
+    }
+    stopVoice() {
+        if (this.roadSpeaker) {
+            this.roadSpeaker.stop();
+            this.roadSpeaker = undefined;
+        }
+        if (this.speech) {
+            this.speech = undefined;
+            speechSynthesis.cancel();
+        }
+        this.duck.gain.setTargetAtTime(1, this.ctx.currentTime, .05);
+    }
+    celebration;
+    brass;
+    pulse() {
+        if (this.music) return;
+        const c = this.ctx, rate = 24000, step = .25;
+        const loop = c.createBuffer(1, rate * 16, rate);
+        const samples = loop.getChannelData(0);
+        const payoff = c.createBuffer(1, rate * 16, rate);
+        const refrain = payoff.getChannelData(0);
+        for(let i = 0; i < samples.length; i++){
+            const t = i / rate, k = Math.floor(t / step), s = t - k * step;
+            const root = [
+                73.42,
+                98,
+                65.41,
+                87.31,
+                73.42,
+                110,
+                87.31,
+                98
+            ][k >> 3];
+            const phase = 2 * Math.PI * s * root;
+            const contour = [
+                2,
+                3,
+                4,
+                6,
+                3,
+                4,
+                2,
+                3
+            ][(k + (k >> 4)) % 8];
+            const transient = (k % 2 ? 0 : .32) * Math.sin(2 * Math.PI * (52 * s + 2.6 * (1 - Math.exp(-32 * s)))) * Math.exp(-17 * s);
+            const bass = .24 * Math.sin(phase) * Math.exp(-6 * s);
+            const pulse = (k % 3 ? .065 : .14) * Math.sin(phase * contour) * Math.exp(-11 * s);
+            const attack = Math.min(1, s * 400, (step - s) * 85);
+            const clap = (Math.random() - .5) * (k % 4 === 2 ? .37 : .087) * Math.exp(-38 * s);
+            const pluck = .115 * Math.sin(phase * 3) * Math.exp(-9 * s);
+            samples[i] = (transient + bass + pulse + pluck + clap) * attack;
+            const accent = [
+                4,
+                6,
+                9,
+                8,
+                6,
+                4,
+                8,
+                12
+            ][k % 8] * (k % 16 === 15 ? .5 : 1);
+            const lead = Math.sin(phase * accent + .34 * Math.sin(phase * accent * 2));
+            const pad = Math.sin(phase * 2) + Math.sin(phase * 3) + .6 * Math.sin(phase * 5);
+            refrain[i] = attack * (.16 * lead * Math.exp(-5 * s) + .066 * pad * (1 - Math.exp(-16 * s)) + clap * .72);
+        }
+        const source = this.music = c.createBufferSource();
+        source.buffer = loop;
+        source.loop = true;
+        source.connect(this.channels.music);
+        this.channels.music.gain.value = .27;
+        this.brass = c.createGain();
+        this.brass.gain.value = 0;
+        this.celebration = c.createBufferSource();
+        this.celebration.buffer = payoff;
+        this.celebration.loop = true;
+        this.celebration.connect(this.brass).connect(this.payoffChannel ?? this.channels.music);
+        const when = c.currentTime;
+        this.celebration.start(when);
+        source.start(when);
+    }
+    receive = (event)=>{
+        try {
+            this.play(event.detail);
+        } catch (error) {
+            report(event.detail.name, 'error', error);
+        }
+    };
+    recorded(key, bus) {
+        const file = recordings[key];
+        if (!file) return false;
+        const url = new URL(file, document.baseURI);
+        if (url.origin !== location.origin) return false;
+        const { signal } = this.abort;
+        const c = this.ctx;
+        const sample = this.samples.get(key) ?? fetch(url, {
+            signal
+        }).then((r)=>r.arrayBuffer()).then((b)=>c.decodeAudioData(b));
+        this.samples.set(key, sample);
+        void sample.then((buffer)=>{
+            if (signal.aborted) return;
+            const voice = c.createBufferSource();
+            voice.buffer = buffer;
+            if (bus === 'music') {
+                this.music?.stop();
+                this.music = voice;
+                voice.loop = true;
+                this.channels.music.gain.value = this.muted ? 0 : .28;
+            }
+            voice.connect(this.channels[bus]);
+            if (bus === 'dialogue') for (const g of [
+                this.channels.engine,
+                this.channels.effects,
+                this.channels.traffic,
+                this.channels.environment,
+                this.channels.music
+            ]){
+                g.gain.cancelScheduledValues(c.currentTime);
+                const level = g.gain.value;
+                g.gain.setTargetAtTime(level * .28, c.currentTime, .025);
+                g.gain.setTargetAtTime(level, c.currentTime + buffer.duration, .1);
+            }
+            voice.start();
+        }).catch(()=>this.samples.delete(key));
+        return true;
+    }
+    motor(rpm, speed, thrust = 0, braking = false) {
+        const c = this.ctx;
+        if (!this.engine && !rpm) return;
+        if (this.engineVehicle !== this.bus) {
+            this.engine?.stop();
+            this.engine = undefined;
+            this.engineVehicle = this.bus;
+        }
+        if (!this.engine) {
+            const b = c.createBuffer(1, c.sampleRate * 4, c.sampleRate);
+            const samples = b.getChannelData(0);
+            let body = 0;
+            for(let i = 0; i < samples.length; i++){
+                const t = i / c.sampleRate;
+                const phase = 2 * Math.PI * t;
+                const cycles = t * (this.bus ? 49 : 38) + .026 * Math.sin(phase * 2.25);
+                const impulse = cycles % 1;
+                const burn = Math.sin(impulse * Math.PI) * Math.exp(-impulse * 5);
+                body = .86 * body + .14 * (Math.random() - .5);
+                const resonance = Math.sin(6.283185 * cycles * 2) + .4 * Math.sin(6.283185 * cycles * 4);
+                samples[i] = this.bus ? .26 * Math.sin(phase * 74) + .055 * resonance + .1 * body : (2.15 * burn - .19 + .14 * resonance) * (1 + .13 * Math.sin(phase * 6.25)) + body * .58;
+            }
+            this.engine = c.createBufferSource();
+            this.engine.buffer = b;
+            this.engine.loop = true;
+            const low = c.createBiquadFilter();
+            this.engineTone = low;
+            this.engine.connect(low).connect(this.channels.engine);
+            this.engine.start();
+        }
+        this.engine.playbackRate.setTargetAtTime(Math.min(3, rpm / 750), c.currentTime, .13);
+        const load = braking ? .09 : Math.max(.18, Math.min(1, .45 + thrust * .13));
+        const shift = c.currentTime < this.shiftUntil ? .52 : 1;
+        this.engineTone?.frequency.setTargetAtTime((this.bus ? 450 : 240) + load * 480 + speed * 9, c.currentTime, .085);
+        this.channels.engine.gain.setTargetAtTime(rpm ? shift * (.18 + .29 * load + speed * .004) : 0, c.currentTime, .055);
+    }
+    play({ name, impact, collection, vehicle, edge, rpm, speed, pan, language, proximity, gear, thrust, relative, boost, brake, airborne }) {
+        if (edge === 'stop') return;
+        if (game && name !== 'rpm' && name !== 'joint') report(name, 'cue');
+        const c = this.ctx;
+        if (vehicle) this.bus = vehicle === 'bus';
+        if (name === 'onboard') this.pulse();
+        if (game && name === 'celebration') this.brass?.gain.setTargetAtTime(1, c.currentTime, .15);
+        if (name === 'engine-idle' && this.music) this.channels.music.gain.setTargetAtTime(.35, c.currentTime, .18);
+        if (name === 'music') {
+            this.preloadRoad(language ?? 'en');
+            if (game) {
+                this.preloadGreeting();
+                this.payoffChannel.gain.setTargetAtTime(1, c.currentTime, .05);
+                this.channels.music.gain.setTargetAtTime(.4, c.currentTime, .1);
+            }
+            this.brass?.gain.setTargetAtTime(0, c.currentTime, .15);
+            if (!this.recorded('music/drive', 'music')) this.pulse();
+            return;
+        }
+        if (name === 'silence' || name === 'complete') this.stopVoice();
+        if (name === 'rpm') {
+            if (!this.wind && this.noise) {
+                const layer = (hz, output, offset)=>{
+                    const loop = c.createBufferSource(), filter = c.createBiquadFilter();
+                    loop.buffer = this.noise;
+                    loop.loop = true;
+                    filter.frequency.value = hz;
+                    filter.type = 'lowpass';
+                    loop.connect(filter).connect(output);
+                    loop.start(0, offset);
+                    return {
+                        loop,
+                        filter
+                    };
+                };
+                const wind = layer(600, this.channels.environment, .18);
+                this.wind = wind.loop;
+                this.airTone = wind.filter;
+                this.roadGain = c.createGain();
+                this.roadGain.connect(this.channels.environment);
+                const road = layer(1600, this.roadGain, 1.73);
+                this.road = road.loop;
+                road.filter.type = 'bandpass';
+                road.filter.Q.value = .8;
+                if (c.createStereoPanner) {
+                    this.pan = c.createStereoPanner();
+                    this.pan.connect(this.channels.traffic);
+                }
+                const pass = layer(240, this.pan ?? this.channels.traffic, 1.1);
+                this.pass = pass.loop;
+                this.trafficTone = pass.filter;
+            }
+            const pace = Math.min(1, (speed ?? 0) / 39) * (airborne ? .48 : 1), now = c.currentTime;
+            const gust = 1 + .09 * Math.sin(now * 3.47) + .055 * Math.sin(now * 6.7);
+            if (gear && gear > this.lastGear) this.shiftUntil = now + .105;
+            this.lastGear = gear ?? 1;
+            this.wind?.playbackRate.setTargetAtTime(.68 + pace * .66, now, .21);
+            this.airTone?.frequency.setTargetAtTime((325 + 2450 * pace * pace) * gust, now, .13);
+            this.roadGain?.gain.setTargetAtTime((airborne ? 0 : brake ? .46 : .19) * (1.2 - pace), now, .08);
+            this.channels.environment.gain.setTargetAtTime((.31 * pace + .21 * pace * pace) * gust, now, .15);
+            const approach = Math.tanh((relative ?? 0) / 6);
+            this.trafficTone?.frequency.setTargetAtTime(410 + 820 * (proximity ?? 0) + 245 * approach, now, .05);
+            this.pass?.playbackRate.setTargetAtTime(1 + .32 * approach, now, .055);
+            this.channels.traffic.gain.setTargetAtTime((proximity ?? 0) ** 2 * .67, now, .06);
+            this.pan?.pan.setTargetAtTime(pan ?? 0, now, .05);
+            this.channels.music.gain.setTargetAtTime(.46 + .18 * pace + (boost ? .10 : 0), now, .36);
+            this.brass?.gain.setTargetAtTime(boost ? .72 : .09 * (collection ?? 0), now, .45);
+            return this.motor(airborne ? 840 : rpm ?? 750, airborne ? 0 : speed ?? 0, airborne ? -2 : thrust, brake);
+        }
+        if (name === 'stationary-idle') this.speaker?.stop();
+        if (name === 'stationary-idle') for (const bus of [
+            this.channels.music,
+            this.channels.environment,
+            this.channels.traffic
+        ])bus.gain.setTargetAtTime(game && bus === this.channels.music ? .24 : 0, c.currentTime, .03);
+        if ([
+            'stationary-idle',
+            'engine-idle',
+            'vehicle-movement',
+            'engine-rev'
+        ].includes(name)) return this.motor(name === 'engine-rev' ? 1950 : name === 'vehicle-movement' ? 1300 : 750, 0);
+        this.muted = [
+            'greeting',
+            'complete',
+            'silence',
+            'stationary-idle'
+        ].includes(name);
+        if (this.muted) {
+            for (const bus of [
+                this.channels.environment,
+                this.channels.traffic,
+                this.channels.music
+            ]){
+                bus.gain.cancelScheduledValues(c.currentTime);
+                bus.gain.setTargetAtTime(bus === this.channels.music && name !== 'silence' ? .23 : 0, c.currentTime, name === 'silence' ? .035 : .14);
+            }
+            this.motor(0, 0);
+        }
+        if (name === 'greeting') {
+            this.stopVoice();
+            this.preloadGreeting();
+            return;
+        }
+        if (name === 'silence' || name === 'complete') this.speaker?.stop();
+        if (name === 'silence') return;
+        if (name === 'leadership-wish' || name === 'leadership-theme') {
+            if (game) this.stopVoice();
+            const take = this.lines.get(name);
+            if (!take || game && this.master.gain.value === 0) {
+                report(name, take ? 'muted' : 'error', take ? 'Muted' : 'Caption only');
+                return;
+            }
+            this.speaker?.stop();
+            const voice = this.speaker = c.createBufferSource();
+            voice.buffer = take;
+            voice.connect(this.leadershipChannel ?? this.channels.dialogue);
+            if (game) {
+                this.duck.gain.setTargetAtTime(.32, c.currentTime, .03);
+                voice.onended = ()=>{
+                    voice.disconnect();
+                    if (this.speaker !== voice) return;
+                    this.speaker = undefined;
+                    this.duck.gain.setTargetAtTime(1, c.currentTime, .13);
+                    report(name, 'ended');
+                };
+            }
+            const bed = this.channels.music.gain;
+            bed.cancelScheduledValues(c.currentTime);
+            bed.setTargetAtTime(.095, c.currentTime, .025);
+            bed.setTargetAtTime(.23, c.currentTime + take.duration, .14);
+            voice.start();
+            report(name, 'playing');
+            return;
+        }
+        if (name === 'suction') {
+            if (game) this.payoffChannel.gain.setTargetAtTime(1.12, c.currentTime, .55);
+            this.channels.music.gain.setTargetAtTime(.84, c.currentTime, .5);
+            this.brass?.gain.setTargetAtTime(.98, c.currentTime + .72, .28);
+        }
+        if (name.startsWith('guide-')) this.recorded(language + '/' + name, 'dialogue');
+        const category = name === 'collision' ? 'collision' : name === 'collect' ? 'collection' : /portal|energy|complete|launch/.test(name) ? 'cinematic' : 'effects';
+        if (this.recorded((vehicle ? vehicle + '/' : '') + name, category)) return;
+        if (!this.noise) {
+            this.noise = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
+            const data = this.noise.getChannelData(0);
+            for(let i = 0; i < data.length; i++)data[i] = Math.random() * 2 - 1;
+        }
+        const burst = (hz, end, duration, gain, q = 1, delay = 0)=>{
+            const at = c.currentTime + delay;
+            const n = c.createBufferSource();
+            n.buffer = this.noise;
+            const band = c.createBiquadFilter();
+            band.type = 'bandpass';
+            band.frequency.setValueAtTime(hz, at);
+            band.frequency.exponentialRampToValueAtTime(end, at + duration);
+            band.Q.value = q;
+            const level = c.createGain();
+            level.gain.setValueAtTime(.0001, at);
+            level.gain.exponentialRampToValueAtTime(gain, at + Math.min(duration * .18, .18));
+            level.gain.exponentialRampToValueAtTime(.0001, at + duration);
+            n.connect(band).connect(level);
+            if (pan && c.createStereoPanner) {
+                const p = c.createStereoPanner();
+                p.pan.value = Math.max(-1, Math.min(1, pan));
+                level.connect(p).connect(this.channels[category]);
+            } else level.connect(this.channels[category]);
+            n.start(at, Math.random() * .15, duration);
+        };
+        const chord = (base, intervals, delay = .04)=>{
+            intervals.forEach((semi, i)=>{
+                const note = c.createOscillator(), level = c.createGain(), t = c.currentTime + delay + i * .074;
+                note.type = 'triangle';
+                note.frequency.value = base * 2 ** (semi / 12);
+                level.gain.setValueAtTime(.001, t);
+                level.gain.exponentialRampToValueAtTime(.151, t + .018);
+                level.gain.exponentialRampToValueAtTime(.001, t + .68);
+                note.connect(level).connect(this.channels[category]);
+                note.start(t);
+                note.stop(t + .72);
+            });
+        };
+        switch(name){
+            case 'onboard':
+            case 'choice':
+            case 'cockpit':
+                burst(820, 430, .14, .3, 7);
+                break;
+            case 'throw':
+                burst(270, 3600, 1.05, .58, 3);
+                burst(4500, 320, .73, .28, 2, .75);
+                break;
+            case 'portal-ambience':
+                burst(170, 120, 2.65, .38, 8);
+                burst(800, 1600, 2.4, .13, 6);
+                break;
+            case 'announce':
+                chord(196, [
+                    0,
+                    7,
+                    14,
+                    19
+                ]);
+                burst(230, 1420, .52, .45);
+                break;
+            case 'suction':
+                burst(135, 1270, 1.62, .54, 7);
+                burst(420, 4220, 1.35, .33, 3, .46);
+                burst(2950, 160, 1.05, .62, 1, 1.12);
+                burst(244, 65, .76, .84, 3, 1.85);
+                chord(293.66, [
+                    0,
+                    7,
+                    12,
+                    16,
+                    19,
+                    26
+                ], .8);
+                break;
+            case 'points':
+                if (this.points) {
+                    const tick = c.createOscillator(), level = c.createGain();
+                    tick.frequency.setValueAtTime(1280, c.currentTime);
+                    tick.frequency.exponentialRampToValueAtTime(1860, c.currentTime + .13);
+                    level.gain.setValueAtTime(.065, c.currentTime);
+                    level.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .16);
+                    tick.connect(level).connect(this.points);
+                    tick.start();
+                    tick.stop(c.currentTime + .17);
+                }
+                break;
+            case 'card':
+                chord(392, [
+                    0,
+                    7
+                ]);
+                break;
+            case 'complete':
+                chord(196, [
+                    0,
+                    7,
+                    12,
+                    16,
+                    23
+                ]);
+                burst(128, 64, 1.12, .48);
+                break;
+            case 'launch':
+                burst(3650, 115, 1.65, .15);
+                burst(190, 72, 2.46, .23, 4);
+                break;
+            case 'key-impact':
+            case 'key-bounce':
+            case 'unlock':
+                {
+                    const strength = name === 'key-bounce' ? .28 : .75;
+                    burst(240, 110, .16, strength);
+                    for (const f of [
+                        1640,
+                        2933,
+                        4520
+                    ])burst(f, f, .3, strength, 48);
+                    if (name === 'unlock') burst(2100, 520, .12, .55, 3, .13);
+                    break;
+                }
+            case 'joint':
+                burst(135, 52, .15, .25);
+                burst(119, 58, .19, .16, 1, .12);
+                break;
+            case 'shift':
+                burst(146, 64, .18, .38);
+                burst(1540, 440, .23, .15, 1, .06);
+                break;
+            case 'ignition':
+                burst(330, 127, .55, .38);
+                burst(this.bus ? 400 : 98, this.bus ? 1900 : 185, .94, .68, 4);
+                break;
+            case 'collision':
+                {
+                    const force = Math.max(.22, Math.min(1, (impact ?? 29) / 38));
+                    burst(195, 51, .6, force);
+                    burst(3150, 195, .26, .74 * force);
+                    burst(780 + force * 300, 390, .82, .39 * force, 11, .1);
+                    burst(260, 92, .41, .58 * force, 3, .29);
+                    burst(2440, 810, .63 + force * .53, .28 * force, 4, .17);
+                    break;
+                }
+            case 'landing':
+                burst(128, 48, .85, 1);
+                burst(220, 72, .32, .44, 2, .19);
+                burst(1600, 280, .34, .42);
+                break;
+            case 'braking':
+            case 'skid':
+            case 'tyre-interaction':
+            case 'gravel':
+                burst(1900, 700, .92, .27);
+                break;
+            case 'mud':
+                burst(550, 90, .25, .55);
+                break;
+            case 'horn':
+                burst(388, 380, .56, .82, 25);
+                break;
+            case 'collect':
+                {
+                    const level = collection ?? 1;
+                    chord([
+                        196,
+                        220,
+                        261.63,
+                        293.66
+                    ][level - 1] ?? 196, level === 4 ? [
+                        0,
+                        7,
+                        12,
+                        16,
+                        19
+                    ] : [
+                        0,
+                        7,
+                        12
+                    ], .16);
+                    burst(260, 70, .19, .54);
+                    burst(650, 2000 + level * 460, .43, .52, 6);
+                    const partial = 470 + level * 126;
+                    burst(partial, partial, .58, .87, 25, .088);
+                    burst(partial * 2.01, partial * 2, .46, .55, 48, .142);
+                    if (level === 4) burst(2050, 2290, .92, .65, 26, .23);
+                    break;
+                }
+            case 'key-fall':
+            case 'portal-collapse':
+                burst(2600, 90, 1, .34);
+                burst(5200, 820, .67, .31, 2, .05);
+                break;
+            case 'portal-formation':
+            case 'energy-activation':
+            case 'energy-awakening':
+            case 'turbo':
+                burst(120, 1700, 2.7, .38);
+                burst(2400, 680, 2.2, .19, 3, .18);
+                break;
+            default:
+                if (name.includes('door')) burst(260, 98, .28, .7);
+        }
+    }
+    dispose() {
+        this.speaker?.stop();
+        this.lines.clear();
+        this.stopVoice();
+        this.abort.abort();
+        this.engine?.stop();
+        this.wind?.stop();
+        this.road?.stop();
+        this.limiter.disconnect();
+        this.pass?.stop();
+        this.music?.stop();
+        this.celebration?.stop();
+        this.master.disconnect();
+        this.samples.clear();
+    }
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+const rows=manifest.rows;
+const hosted=media===null;
+const comparisons=d=>manifest.comparisons?.[d.id]??[];
+const key='zeal:audio:V76:'+manifest.source;
+const takes=d=>d.revision?[...d.takes,d.revision]:d.takes;
+const binding=(d,t)=>JSON.stringify([d.id,d.line,t.version,t.take,t.sha256]);
+const escapeHTML=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const locked=t=>t.initial==='Rejected'||t.initial==='Reference';
+const required=d=>takes(d).filter(t=>!locked(t));
+let votes={}, volatile=false;
+try{votes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{volatile=true}
+function state(d,t){
+  const v=votes[binding(d,t)];
+  return v&&!locked(t)?v:{decision:t.initial,preferred:t.preferred,comments:''};
+}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(votes))}catch{volatile=true}
+  $('notice').textContent=volatile?'Browser storage unavailable. Download JSON before closing.':'Saved in this browser. Download JSON to return your full review.';
+}
+function update(d,t,action,value){
+  const v={...state(d,t)};
+  if(action==='accept')v.decision='Approved';
+  if(action==='reject'){v.decision='Rejected';v.preferred=false}
+  if(action==='comments')v.comments=value;
+  if(action==='prefer'&&v.decision==='Approved')v.preferred=!v.preferred;
+  if(action==='reset')delete votes[binding(d,t)];
+  else votes[binding(d,t)]=v;
+  if(state(d,t).preferred) for(const u of required(d)){
+    if(t!==u&&state(d,u).preferred)votes[binding(d,u)]={...state(d,u),preferred:false};
+  }
+  save();
+}
+let editing='';
+const statuses=d=>required(d).map(t=>state(d,t).decision);
+const replacement=d=>statuses(d).every(v=>v==='Rejected');
+const openNote=(d,t)=>Boolean(state(d,t).comments.trim()) || (t.flagged && state(d,d.revision).decision!=='Approved');
+const unresolved=d=>takes(d).some(t=>openNote(d,t));
+function exported(){
+  const dialogues=rows.map(d=>{
+    const all=takes(d).map(t=>({...t,finalDecision:state(d,t).decision,
+      finalPreferred:state(d,t).preferred,additionalComments:state(d,t).comments}));
+    return {id:d.id,language:d.language,line:d.line,meaning:d.meaning,scriptStatus:d.scriptStatus,
+      originalDecision:d.takes.map(t=>t.take+' '+t.decision).join(', '),priorPreferred:d.priorPreferred,priorReplacement:d.priorReplacement,originals:all.filter(t=>t.version!=='V7.6'),
+      comparisonOnly:comparisons(d),
+      correction:d.correction||'',revision:d.revision?all.at(-1):null,recommended:d.recommended,
+      preferred:all.find(t=>t.finalPreferred)?.take||null,requiresReplacement:replacement(d),
+      unresolvedIssues:[d.limitation,unresolved(d)?'Correction unresolved':'',replacement(d)?'Needs replacement':''].filter(Boolean)};
+  });
+  const results=rows.flatMap(statuses);
+  const extra=rows.flatMap(d=>required(d).filter(t=>state(d,t).comments.trim())).length;
+  const open=rows.filter(d=>d.revision&&state(d,d.revision).decision!=='Approved').length;
+  return {version:'V7.6',source:manifest.source,scope:hosted?'3D test only':'Private review only',summary:{
+    dialogues:rows.length,preserved:rows.flatMap(d=>d.takes).length,originalCounts:{...manifest.previous,replacements:rows.filter(d=>d.priorReplacement).length,comments:manifest.comments,dialogues:rows.length},comments:manifest.comments+extra,requiringCorrection:manifest.comments+extra,preferred:dialogues.filter(d=>d.preferred).length,replacements:rows.filter(replacement).length,
+    addressed:manifest.comments,confirmed:manifest.comments-open,unresolved:open+extra,corrected:rows.filter(d=>d.revision).length,
+    approved:results.filter(x=>x==='Approved').length,rejected:results.filter(x=>x==='Rejected').length,
+    pending:results.filter(x=>x==='Pending').length},dialogues};
+}
+function output(json){
+  const data=exported();
+  if(json)return JSON.stringify(data,null,2);
+  return ['ZEAL V7.6 • Private listening review',JSON.stringify(data.summary),...data.dialogues.map(d=>[
+    d.id+' · '+d.language+' · '+d.scriptStatus,d.line,d.meaning,'Original decision — '+d.originalDecision,
+    'Correction — '+d.correction,'Preferred — '+(d.preferred||'none'),
+    ...[...d.originals,d.revision].filter(Boolean).map(t=>[t.version,t.take,t.file,t.sha256,
+    t.decision||'New',t.comments,'Final '+t.finalDecision,t.additionalComments].join(' | ')),
+    ...d.unresolvedIssues].join('\n'))].join('\n\n');
+}
+for(const id of ['copy','plain','json','txt'])$(id).onclick=async()=>{
+  const json=id==='json'||id==='copy',s=output(json);
+  if(id==='copy'||id==='plain'){
+    try{await navigator.clipboard.writeText(s);$('notice').textContent='Copied all decisions.'}
+    catch{$('manual').hidden=false;$('manual').value=s;$('manual').select();$('notice').textContent='Copy the selected review.'}
+  }else{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([s],{type:json?'application/json':'text/plain;charset=utf-8'}));
+    a.download='ZEAL-V76-decisions.'+id;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }
+};
+
+let active;
+function stop(){
+  const p=active;
+  if(!p)return;
+  active=null;
+  p.engine?.dispose();
+  void p.ctx.close().catch(()=>{});
+  p.box.dataset.active='false';
+  p.box.querySelector('.play').textContent='Play';
+  $('now').textContent='Ready to listen';
+}
+async function decode(ctx,t){
+  const bytes=hosted?new Uint8Array(await (await fetch(t.file)).arrayBuffer()):Uint8Array.from(atob(media[t.file]),s=>s.charCodeAt(0));
+  if(!crypto.subtle)throw Error('Open this file directly or on localhost for checksum verification.');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hash!==t.sha256)throw Error('Audio checksum mismatch');
+  return ctx.decodeAudioData(bytes.buffer);
+}
+async function play(d,t,box,restart){
+  if(active?.box===box&&!restart){
+    const ctx=active.ctx,paused=ctx.state==='suspended';
+    try{if(paused)await ctx.resume();else await ctx.suspend()}
+    catch(e){if(active?.ctx===ctx){stop();$('now').textContent=e.message}return}
+    if(active?.ctx!==ctx)return;
+    box.querySelector('.play').textContent=paused?'Pause':'Resume';return;
+  }
+  stop();
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const p=active={ctx,d,t,box};
+  box.dataset.active='true';box.querySelector('.play').textContent='Pause';
+  $('now').textContent=d.id+' · '+t.version+' '+t.take;
+  try{
+    const [,buffer]=await Promise.all([ctx.resume(),decode(ctx,t)]);
+    if(active!==p)return;
+    const done=()=>{if(active===p)stop()};
+    if(!$('mix').value){
+      const voice=ctx.createBufferSource();voice.buffer=buffer;voice.connect(ctx.destination);
+      voice.onended=done;voice.start();return;
+    }
+    const engine=p.engine=new Soundscape(ctx);
+    // Use the game's own procedural score, impacts, road mix and recorded-dialogue channel.
+    engine.play({name:'onboard'});
+    engine.play({name:'collision',impact:21});
+    engine.play({name:'rpm',rpm:1870,speed:23,proximity:.61,pan:-.22,relative:4,thrust:.6});
+    engine.lines.set('road/review/clip',buffer);
+    const cueTime=ctx.currentTime+.32;
+    function cue(){
+      if(active!==p)return;
+      if(ctx.currentTime<cueTime||ctx.state!=='running'){setTimeout(cue,35);return}
+      engine.say('review',d.line,'m','road/review/clip');
+      if(!engine.roadSpeaker){done();return}
+      engine.roadSpeaker.addEventListener('ended',done,{once:true});
+    }
+    cue();
+  }catch(e){if(active===p){stop();$('now').textContent=e.message}}
+}
+$('stop').onclick=stop;
+$('mix').onchange=()=>{if(active)void play(active.d,active.t,active.box,true)};
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function matches(d){
+  if($('language').value&&$('language').value!==d.language)return false;
+  switch($('category').value){
+    case 'new':return d.revision&&(editing===d.id||state(d,d.revision).decision==='Pending');
+    case 'Previously approved':return d.takes.some(t=>t.decision==='Approved');
+    case 'Compare originals and revisions':return !!d.revision;
+    case 'Accepted with comments':return d.takes.some(t=>t.flagged&&t.decision==='Approved');
+    case 'Rejected and replaced':return d.priorReplacement;
+    case 'Pending':return statuses(d).includes('Pending');
+    case 'Angry collision performances':return !!d.revision;
+    case 'Requires replacement':return replacement(d);
+    case 'Unresolved comments':return unresolved(d);
+    case 'Final approved':return statuses(d).includes('Approved');
+    case 'Final rejected':return statuses(d).includes('Rejected');
+    case 'Preferred':return required(d).some(t=>state(d,t).preferred);
+    default:return true;
+  }
+}
+function panel(d,t){
+  const v=state(d,t),fresh=t===d.revision,esc=escapeHTML;
+  const label=fresh?'Revised':t.decision==='Approved'?'Previously approved':t.decision==='Rejected'?'Originally rejected':'Original';
+  const box=document.createElement('section');
+  box.className='take'+(fresh?' new':'');box.dataset.take=t.take;box.dataset.selected=v.preferred;
+  box.innerHTML='<div class="takehead"><strong>'+label+' · '+t.version+' '+t.take+'</strong><span class="pill '+v.decision.toLowerCase()+'">'+
+    (v.decision==='Pending'?'Awaiting approval':v.decision)+'</span></div><small>'+t.duration.toFixed(2)+' s · '+esc(t.voice)+(t.take===d.recommended?' · Recommended':'')+'</small>'+
+    (t.priorPreferred?'<small> · V7.5 preferred</small>':'')+(t.flagged&&!t.comments?'<blockquote>Performance correction requested. Load your private file above for exact wording.</blockquote>':'')+(t.comments?'<blockquote>'+esc(t.comments)+'</blockquote>':'')+
+    (fresh?'<p class="direction">'+esc(d.correction)+'</p>':'')+
+    '<div class="actions"><button class="play">Play</button><button class="again">Replay</button></div>'+
+    (locked(t)?'<small>Comparison only. Original decision preserved.</small>':
+    '<div class="actions">'+['accept','reject','prefer','reset'].map((a,i)=>'<button data-act="'+a+'" '+(a==='prefer'&&v.decision!=='Approved'?'disabled':'')+' aria-pressed="'+[v.decision==='Approved',v.decision==='Rejected',v.preferred,false][i]+'">'+['Accept','Reject','Preferred','Reset'][i]+'</button>').join('')+'</div><label>Additional comments<textarea rows="2"></textarea></label>');
+  if(hosted){
+    const controls=box.querySelector('.actions');
+    const link=(name,path,download)=>{
+      const a=document.createElement('a');
+      a.textContent=name;a.href=path;
+      if(download)a.download=download;
+      controls.append(a);
+    };
+    link('WAV',t.file,t.file.split('/').at(-1));
+    const text=locked(t)?'data:text/plain;charset=utf-8,'+encodeURIComponent(d.line+'\n'+d.meaning):t.file.replace(/\.wav$/,'.txt');
+    link('Text',text,d.id+'-'+t.take+'.txt');
+    if(!d.id.startsWith('LEAD')&&t.inGame)link('Test in game','../v7-7-review/?take='+d.id+'-'+t.take);
+  }
+  box.querySelector('.play').onclick=()=>play(d,t,box,false);
+  box.querySelector('.again').onclick=()=>play(d,t,box,true);
+  box.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{editing=d.id;update(d,t,b.dataset.act);render();document.getElementById(d.id)?.scrollIntoView({block:"nearest"})});
+  const input=box.querySelector('textarea');
+  if(input){input.value=v.comments;input.oninput=()=>{update(d,t,'comments',input.value);counts()}}
+  return box;
+}
+function counts(){
+  const v=exported().summary;
+  $('counts').innerHTML=[['Lines',v.dialogues],['Revised',v.corrected],['Cleared',v.approved],['New rejects',v.rejected],['Pending',v.pending],['Preferred',v.preferred],['Comments',v.comments],['Retakes supplied',v.addressed],['Open',v.unresolved],['V7.5 replace',v.originalCounts.replacements],['V7.5 approved',v.originalCounts.Approved],['V7.5 rejected',v.originalCounts.Rejected]].map(([label,n])=>'<div><b>'+n+'</b>'+label+'</div>').join('');
+}
+$('previous').onchange=async e=>{
+  try{
+    const bytes=await e.target.files[0].arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+    if(hash!==manifest.ballot)throw Error('Select the original V7.5 export.');
+    const data=JSON.parse(new TextDecoder().decode(bytes));
+    for(const d of rows){
+      const source=data.dialogues.find(x=>x.id===d.id);
+      for(const t of d.takes)t.comments=[...source.originals,source.revision].find(x=>x?.sha256===t.sha256).additionalComments;
+    }
+    render();$('notice').textContent='Private comments visible in this tab.';
+  }catch(err){$('notice').textContent=err.message}
+};
+function render(){
+  stop();
+  $('manual').hidden=true;
+  counts();
+  $('list').replaceChildren();$('jump').replaceChildren(new Option('Choose a line',''));
+  const view=rows.filter(matches);
+  const pending=manifest.pendingScript;
+  if(pending&&(!$('language').value||$('language').value===pending.language)&&
+      ['','Previously approved'].includes($('category').value))view.push({...pending,takes:[],limitation:'Recording preserved. The script is still pending and excluded from the vote and game.'});
+  $('list').innerHTML='<h2>'+view.length+' '+(view.length===1?'dialogue':'dialogues')+'</h2>';
+  for(const d of view){
+    $('jump').add(new Option(d.id+' · '+d.language,d.id));
+    const el=document.createElement('article');el.id=d.id;
+    el.innerHTML='<div class="info"><strong>'+d.id+' · '+d.language+'</strong><span class="pill">'+
+      (hosted?(d.revision?'Revised':'Original'):(d.revision?'Replaces '+d.targets.join(' + '):'Original recordings'))+'</span>'+
+      (required(d).length&&replacement(d)?'<span class="pill rejected">Requires replacement</span>':'')+'</div><h3>'+escapeHTML(d.line)+'</h3><p class="meaning">'+escapeHTML(d.meaning)+'</p><p class="notes">'+escapeHTML(d.limitation)+'</p><div class="takes"></div>';
+    const refs=comparisons(d);
+    const first=d.takes.find(t=>t.flagged)||d.takes[0];
+    const order=d.revision?[first,d.revision]:[];
+    for(const t of new Set([...order,...d.takes,...refs])){
+      if(t)el.lastChild.append(panel(d,t));
+    }
+    $('list').append(el);
+  }
+}
+if(hosted){
+  const langs=new Set(rows.map(d=>d.language));
+  $('category').add(new Option('Compare originals and revisions'),1);
+  $('language').options[0].textContent='All '+langs.size+' languages';
+
+}
+for(const lang of [...new Set(rows.map(d=>d.language))].sort())$('language').add(new Option(lang,lang));
+$('language').onchange=$('category').onchange=()=>{editing='';render()};
+$('jump').onchange=()=>{if($('jump').value)$($('jump').value).scrollIntoView()};
+$('reset').onclick=()=>{if(confirm('Clear V7.6 decisions and restore your V7.5 choices?')){votes={};save();render()}};
+$('top').onclick=()=>window.scrollTo(0,0);
+save();render();
+</script></body></html>

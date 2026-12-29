@@ -6,6 +6,22 @@ import { resolve, dirname, posix } from 'node:path';
 
 const [source,manifest,output] = process.argv.slice(2);
 const release = JSON.parse(readFileSync(manifest,'utf8'));
+const coastAudio={
+  "audio/HI01-D-9e939a73f9.wav": "9e939a73f9fd30ee50355bb1136c9e605b79a34dcce0842fc3f03e7114a684f4",
+  "audio/HI02-D-584a6bf9e5.wav": "584a6bf9e5513f6250e23331341b87d7bc706ded70384c40e7cf2ba8388f2207",
+  "audio/PA02-B-2fbce733ec.wav": "2fbce733ec513d8a6140781ff469ebe544bfd54f2f2cd83f5721c0fef6f1793f",
+  "audio/KN02-C-66942f96c9.wav": "66942f96c99d759ccade78e1e84fa804df1c8769316a59d11b4c7ae5385f72af",
+  "audio/KN03-C-36ff2c0ec5.wav": "36ff2c0ec537f2e0a4f4533255e2808e11abe25a0e427823935c79dad390b913",
+  "audio/KN04-C-0dec893916.wav": "0dec893916cd2aa00a8613a5fd112cba005bdf4b7b2146d291d2e691b1a68db8",
+  "audio/ML01-C-98be0ab6f1.wav": "98be0ab6f1f0b639ab019034c46fdf916408d97d798912c2e4da035c2d1646be",
+  "audio/ML02-C-b91da92ec9.wav": "b91da92ec94bb08051ca8315db5075f36404f18a8b1481d41617cca5bf52e667",
+  "audio/ML03-C-1bccc29c2a.wav": "1bccc29c2a6529206de588bb59874e339b7fcc612c106f61229c82ddc99bfc76",
+  "audio/ML04-D-c1b7886bf0.wav": "c1b7886bf062215133314a3c3af2b015ee6e48c108e22ae7bf196685766aa555",
+  "audio/EN02-B-ec67b861b1.wav": "ec67b861b1aeb566546d5c2fbd993dad63c901c52ce508064569b5ad2506d483",
+  "audio/EN04-B-7fa1bf8487.wav": "7fa1bf848739527db597fdf3d669a6564cd79775f5367c30a500d879bb0a7a42",
+  "audio/leadership-wish.wav": "a56bdcac9c8ab69f822b7bef57de0b65005cc7dcfeef5c022fa7061bac605df7",
+  "audio/leadership-theme.wav": "5fd7a72e0a887504428ec009e1132a75c2db61eafac884662d93990bfa0b0602"
+};
 verify(source, release, output);
 if (Object.hasOwn(release, 'review')) {
   assert.ok(release.build.startsWith('ZEAL-3D-V4 '));
@@ -133,9 +149,58 @@ if (release.voiceTest) {
   console.log('Verified V7.5 voice review and approved-only game');
 }
 
+// Separate review channels. Only exact approvals are allowed in the game.
+if(release.coastTest){
+  const {drive,listen}=release.coastTest;
+  const folder='v7-6-audio-review',base=resolve(source,folder);
+  const html=readFileSync(resolve(base,'index.html'),'utf8');
+  const data=JSON.parse(html.match(/const manifest=(.+?);const media=null;/s)[1]);
+  assert.equal(data.version,'V7.6');
+  assert.equal(data.rows.length,34);
+  assert.equal(data.rows.filter(d=>d.revision).length,21);
+  assert.equal(new Set(data.rows.map(d=>d.language)).size,9);
+  const expected=new Set(['index.html']);
+  const permitted=new Set(Object.values(coastAudio));
+  for(const row of data.rows){
+    for(const t of [...row.takes,row.revision].filter(Boolean)){
+      assert.match(t.file,/^audio\/(?:[A-Z]{2}(?:0[1-4]|R[12])|LEAD0[12])-(?:[A-Z]|Original|Street)-[0-9a-f]{10}\.wav$/);
+      assert.equal(t.sha256,listen.files[t.file]);
+      assert.ok(!t.comments&&!t.additionalComments);
+      if(t.inGame){
+        assert.equal(t.initial,'Approved');
+        assert.ok(!t.flagged&&t.version!=='V7.6'&&permitted.delete(t.sha256));
+      }
+      if(t===row.revision)assert.equal(t.initial,'Pending');
+      expected.add(t.file);expected.add(t.file.replace('.wav','.txt'));
+    }
+    for(const t of data.comparisons[row.id]){
+      assert.ok(t.file.startsWith('../v7-4-audio-review/audio/'));
+      assert.equal(release.listening.files[t.file.slice('../v7-4-audio-review/'.length)],t.sha256);
+    }
+  }
+  assert.equal(permitted.size,0);assert.equal(expected.size,145);
+  assert.deepEqual(new Set(Object.keys(listen.files)),expected);
+  for(const file of expected){
+    const path=resolve(base,file);
+    assert.equal(realpathSync(path),resolve(realpathSync(base),file));
+    const b=readFileSync(path);
+    assert.equal(createHash('sha256').update(b).digest('hex'),listen.files[file]);
+    if(output){
+      const target=resolve(output,folder,file);
+      mkdirSync(dirname(target),{recursive:true});
+      writeFileSync(target,b,{flag:'wx'});
+    }
+  }
+  assert.ok(drive.build.startsWith('ZEAL-3D-V7.7-TEST '));
+  assert.equal(Object.keys(drive.files).filter(p=>p.endsWith('.wav')).length,14);
+  verify(resolve(source,'v7-7-review'),drive,output&&resolve(output,'v7-7-review'));
+  console.log('Verified V7.6 listening room and V7.7 game');
+}
+
 function verify(source, { files, build }, output) {
 const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
-const v73=test||build.startsWith('ZEAL-3D-V7.3 ');
+const coast=build.startsWith('ZEAL-3D-V7.7-TEST ');
+const v73=coast||test||build.startsWith('ZEAL-3D-V7.3 ');
 const v7=v73||build.startsWith('ZEAL-3D-V7 ');
 const game=v7||build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
@@ -176,7 +241,14 @@ if(test){
     approvedGameAssets[name]=hash;
   }
 }
-if(v73){
+if(coast){
+  assert.equal(build,release.coastTest.drive.build);
+  for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
+  Object.assign(approvedGameAssets,coastAudio);
+  const fleet=entries.filter(([p])=>/^assets\/zeal-fleet-v77-[\w-]{8}\.webp$/.test(p));
+  assert.equal(fleet.length,1);
+  approvedGameAssets[fleet[0][0]]='444cc6506eb426d7fc4e56504fa0bc04e9a5543cdba7ad6366f75479a98677a2';
+}else if(v73){
   const fleet=entries.filter(([path])=>/^assets\/zeal-fleet-[\w-]{8}\.webp$/.test(path));
   assert.equal(fleet.length,1);
   approvedGameAssets[fleet[0][0]]='0652bc3b87f3ef1fdb48d7d65418a0c5e2a18740fab6e3ca7ab47446b3d720de';
