@@ -55,7 +55,14 @@ const coastAudio={
   "audio/leadership-wish.wav": "a56bdcac9c8ab69f822b7bef57de0b65005cc7dcfeef5c022fa7061bac605df7",
   "audio/leadership-theme.wav": "5fd7a72e0a887504428ec009e1132a75c2db61eafac884662d93990bfa0b0602"
 };
-verify(source, release, output);
+if (release.production) {
+  assert.deepEqual(release.production, { from: 'v7-8-3-review' });
+  assert.ok(release.drive783.build.startsWith('ZEAL-3D-V7.8.3-TEST '));
+  verify(source, release);
+  verify(resolve(source, release.production.from), release.drive783, output);
+} else {
+  verify(source, release, output);
+}
 if (Object.hasOwn(release, 'review')) {
   assert.ok(release.build.startsWith('ZEAL-3D-V4 '));
   assert.ok(release.review.build.startsWith('ZEAL-3D-V7 '));

@@ -908,5 +908,8 @@
       "vehicles/interiors/zeal-bus-salon-m24.glb": "e8a38f3305a01ba2ace7815011ce6b52ed0f04c83de56c52ee151499687d61a8",
       "vehicles/interiors/zeal-trailer-cargo-m24.glb": "b00504a0e8ed4fc087759ee180a0c464badca42537bdac6da5d71cd823e2adf0"
     }
+  },
+  "production": {
+    "from": "v7-8-3-review"
   }
 }
