@@ -242,10 +242,15 @@ if(release.drive782){
   assert.equal(Object.keys(release.drive782.files).filter(k=>k.endsWith('.wav')).length,33);
   verify(resolve(source,'v7-8-2-review'),release.drive782,output&&resolve(output,'v7-8-2-review'));
 }
+if(release.drive783){
+  assert.equal(Object.keys(release.drive783.files).filter(k=>k.endsWith('.wav')).length,33);
+  verify(resolve(source,'v7-8-3-review'),release.drive783,output&&resolve(output,'v7-8-3-review'));
+}
 function verify(source, { files, build }, output) {
 const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
 const coast=build.startsWith('ZEAL-3D-V7.7-TEST ');
-const v782=build.startsWith('ZEAL-3D-V7.8.2-TEST ');
+const v783=build.startsWith('ZEAL-3D-V7.8.3-TEST ');
+const v782=v783||build.startsWith('ZEAL-3D-V7.8.2-TEST ');
 const v781=build.startsWith('ZEAL-3D-V7.8.1-TEST ');
 const v78=v782||v781||build.startsWith('ZEAL-3D-V7.8-TEST ');
 const v73=v78||coast||test||build.startsWith('ZEAL-3D-V7.3 ');
@@ -292,7 +297,7 @@ if(test){
 if(coast||v78){
   if(v782)approvedGameAssets['audio/collect-zeal-paced.mp3']='04fb41efb2d26fe81efc6d032f4275ae6d80ceb55790fa0c2de10c481348450e';
   if(v782)approvedGameAssets['audio/steel-run.mp3']='a51cc9a3c2602c21f916c8de3ef1a0fcc19fc4e9d210fd9510009cec7ff12da5';
-  assert.equal(build,v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
+  assert.equal(build,v783?release.drive783.build:v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
   Object.assign(approvedGameAssets,v78?approved78:coastAudio);
   const fleet=entries.filter(([p])=>/^assets\/zeal-fleet-v77-[\w-]{8}\.webp$/.test(p));
