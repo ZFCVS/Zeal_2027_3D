@@ -6,6 +6,39 @@ import { resolve, dirname, posix } from 'node:path';
 
 const [source,manifest,output] = process.argv.slice(2);
 const release = JSON.parse(readFileSync(manifest,'utf8'));
+const approved78={
+  "audio/TA01-Street-373fe4a89e.wav": "373fe4a89e8d793f913bda32d6fa6cdb3e98eb77ce7e4225f71d4601ea21d9f4",
+  "audio/TA02-Street-a10c196517.wav": "a10c196517a936af922ce3a790632d9f5da02540ae7bf0ba8ac0258aa363b613",
+  "audio/HI01-D-9e939a73f9.wav": "9e939a73f9fd30ee50355bb1136c9e605b79a34dcce0842fc3f03e7114a684f4",
+  "audio/HI02-D-584a6bf9e5.wav": "584a6bf9e5513f6250e23331341b87d7bc706ded70384c40e7cf2ba8388f2207",
+  "audio/HI03-Street-a6a04c88ac.wav": "a6a04c88acbd29660eae4b9c77161f37c072040140ab17ef145a861df0c0da5b",
+  "audio/HI04-Street-5f45d241b0.wav": "5f45d241b0983c87c721bca29126ebc032441b4d9eab24a5d8b8b0d37edb4c8f",
+  "audio/MR01-Street-983325d63e.wav": "983325d63e3b7ea0fd52a30758c68b2223194b226a34c58542164228d15e61ba",
+  "audio/MR02-Street-b229c66fdb.wav": "b229c66fdbd85b13f8f082852b6aa9c55410ce9c6f9089c2066fc057a5adb93c",
+  "audio/PA01-Street-ac43384671.wav": "ac43384671c289390a0768585bb7a447a754a311fb381477078b23a77b9ce80f",
+  "audio/PA02-Street-1ab5f47be1.wav": "1ab5f47be10fa3720daf3477cb415380d28d99d3efd2a0886eeb13c794cfb984",
+  "audio/PA03-Street-188871e2d1.wav": "188871e2d188b1344199dd7f1cbaa583451ea2fc9d23ac71e1c418384f331ca9",
+  "audio/TE01-Street-53f2e6916a.wav": "53f2e6916ae2b5023fdc3f9886a608735ed8fce8ec1a5b5264e7e68f2fedf88d",
+  "audio/TE02-Street-65e7801544.wav": "65e78015441e9b3007c1b39cfac3597af354978a254016b7c414d76281b19917",
+  "audio/TE03-Street-66c2e50424.wav": "66c2e50424c46604885a712968713a70c0c46bde9d030ede72cc55ae77865441",
+  "audio/TE04-Street-f74cb37933.wav": "f74cb37933223a747d68c671380e6a3d13bb2a117816fe9520fb5991ccacfcfd",
+  "audio/KN01-Street-385021e3e0.wav": "385021e3e00a50821ed7b7eff6948d4a736fed6f44b75e2f7160453b37ac9400",
+  "audio/KN02-C-66942f96c9.wav": "66942f96c99d759ccade78e1e84fa804df1c8769316a59d11b4c7ae5385f72af",
+  "audio/KN03-C-36ff2c0ec5.wav": "36ff2c0ec537f2e0a4f4533255e2808e11abe25a0e427823935c79dad390b913",
+  "audio/KN04-C-0dec893916.wav": "0dec893916cd2aa00a8613a5fd112cba005bdf4b7b2146d291d2e691b1a68db8",
+  "audio/ML01-C-98be0ab6f1.wav": "98be0ab6f1f0b639ab019034c46fdf916408d97d798912c2e4da035c2d1646be",
+  "audio/ML02-C-b91da92ec9.wav": "b91da92ec94bb08051ca8315db5075f36404f18a8b1481d41617cca5bf52e667",
+  "audio/ML03-C-1bccc29c2a.wav": "1bccc29c2a6529206de588bb59874e339b7fcc612c106f61229c82ddc99bfc76",
+  "audio/EN01-Street-ab566eae82.wav": "ab566eae824138bfb84f2a2e95be4085ae4fc3582f58c506785a86be62cc524d",
+  "audio/EN02-B-ec67b861b1.wav": "ec67b861b1aeb566546d5c2fbd993dad63c901c52ce508064569b5ad2506d483",
+  "audio/EN04-B-7fa1bf8487.wav": "7fa1bf848739527db597fdf3d669a6564cd79775f5367c30a500d879bb0a7a42",
+  "audio/DE01-Street-43da1810be.wav": "43da1810beb8b1c0d3ba7efc1436ac5032ff880fda8e2d21b70622f64745de46",
+  "audio/DE02-Street-6c8b28b15c.wav": "6c8b28b15cec8382138f0e16462a76c16f7a4523c7227830764e0e125ae021e1",
+  "audio/DE03-Street-f051b6bd38.wav": "f051b6bd382c65f30d5ff306468c3bb94bdeac529b07919a25aefafcd2776730",
+  "audio/DE04-Street-a750cc9711.wav": "a750cc97114f7aaa544cf4f35949dd89acf26e354281d3574314f38d84ae267f",
+  "audio/HIR2-Street-ac029e4c93.wav": "ac029e4c9376a3f08d850cd99b12104da46350e5642b4ec97a1ce71104e5277b",
+  "audio/TER1-Street-caf7a23130.wav": "caf7a231303e20ea3b16fc09ab571ad0606c6ad7d288363e42e748ac96048cec"
+};
 const coastAudio={
   "audio/HI01-D-9e939a73f9.wav": "9e939a73f9fd30ee50355bb1136c9e605b79a34dcce0842fc3f03e7114a684f4",
   "audio/HI02-D-584a6bf9e5.wav": "584a6bf9e5513f6250e23331341b87d7bc706ded70384c40e7cf2ba8388f2207",
@@ -197,10 +230,15 @@ if(release.coastTest){
   console.log('Verified V7.6 listening room and V7.7 game');
 }
 
+if(release.drive78){
+  assert.equal(Object.keys(release.drive78.files).filter(k=>k.endsWith('.wav')).length,33);
+  verify(resolve(source,'v7-8-review'),release.drive78,output&&resolve(output,'v7-8-review'));
+}
 function verify(source, { files, build }, output) {
 const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
 const coast=build.startsWith('ZEAL-3D-V7.7-TEST ');
-const v73=coast||test||build.startsWith('ZEAL-3D-V7.3 ');
+const v78=build.startsWith('ZEAL-3D-V7.8-TEST ');
+const v73=v78||coast||test||build.startsWith('ZEAL-3D-V7.3 ');
 const v7=v73||build.startsWith('ZEAL-3D-V7 ');
 const game=v7||build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
@@ -241,10 +279,10 @@ if(test){
     approvedGameAssets[name]=hash;
   }
 }
-if(coast){
-  assert.equal(build,release.coastTest.drive.build);
+if(coast||v78){
+  assert.equal(build,v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
-  Object.assign(approvedGameAssets,coastAudio);
+  Object.assign(approvedGameAssets,v78?approved78:coastAudio);
   const fleet=entries.filter(([p])=>/^assets\/zeal-fleet-v77-[\w-]{8}\.webp$/.test(p));
   assert.equal(fleet.length,1);
   approvedGameAssets[fleet[0][0]]='444cc6506eb426d7fc4e56504fa0bc04e9a5543cdba7ad6366f75479a98677a2';
