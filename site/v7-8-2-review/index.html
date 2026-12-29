@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000828">
+  <title>ZEAL Challenge 2027</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/ZFPrometo_W_Md-BzLgWz75.woff2">  <script type="module" crossorigin src="./assets/index-Be0odYSX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CpWTKe0I.css">
+  <meta name="zeal-build" content="ZEAL-3D-V7.8.2-TEST 2026-12-29T11:45:37.521Z">
+</head>
+<body>
+  <div id="ar-display">
+  <video id="feed" playsinline muted autoplay hidden aria-label="Live rear-camera view"></video>
+  <div id="placement-gestures" aria-hidden="true" hidden></div>
+  <div id="ar-markers" hidden></div>
+  <button id="ar-key" hidden><span>Tap the Key</span></button>
+  <main>
+    <section aria-labelledby="title">
+      <div id="welcome">
+        <div class="intro">
+          <div class="edition"><img class="brand" src="./assets/zf-white-B8njHciN.png" alt="ZF" width="52" height="52">ZEAL <span>2027</span></div>
+          <h1 id="title">LEAP FORWARD<br>with <span>ZEAL</span><small>CVS India is ready for 2027</small></h1>
+        </div>
+        <div class="fleet" aria-hidden="true"></div><div class="instructions">
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14q0-2 4-2v9q-4 0-4-2zM21 14q0-2-4-2v9q4 0 4-2z"/></svg>
+            <p><strong>Immersive sound</strong>Use headphones or speakers.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 10h7m4 0h7m-9 4v7"/></svg>
+            <p><strong>Driving guidance</strong>Follow the on-screen instructions.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>
+            <p><strong>Your privacy matters</strong>Your goal and your card stay on this device.</p>
+          </div>
+        </div>
+      </div>
+      <output id="scan-blocker" hidden></output>
+      <p id="status" role="status"></p>
+      <div id="preferences">
+        <label for="language">Choose your language to make your drive more fun.</label>
+        <select id="language">
+          <option value="en">English</option><option value="mr" lang="mr">मराठी — Marathi</option><option value="pa" lang="pa">ਪੰਜਾਬੀ — Punjabi</option>
+          <option selected value="ta" lang="ta">தமிழ் — Tamil</option>
+          <option value="hi" lang="hi">हिन्दी — Hindi</option>
+          <option value="ml" lang="ml">മലയാളം — Malayalam</option>
+          <option value="kn" lang="kn">ಕನ್ನಡ — Kannada</option>
+          <option value="te" lang="te">తెలుగు — Telugu</option>
+          <option value="de" lang="de">Deutsch — German</option>
+        </select>
+        <label for="atmosphere">Driving mode</label><select id="atmosphere"><option selected value="night">Night</option><option value="day">Day</option></select><button id="confirm-drive">Start Challenge</button>
+      </div>
+      <div id="ar-actions">
+        <p id="ar-cue" role="status" hidden></p>
+        <div id="choices" hidden>
+          <button id="pick-truck">Truck</button>
+          <button id="pick-bus">Bus</button>
+        </div>
+        <div id="arrival" hidden>
+          <button id="access" hidden>Open entrance</button>
+          <button id="dismiss" hidden>Keep exploring</button>
+          <button id="explore">Explore Vehicle</button>
+          <button id="guide" hidden>Show tips</button>
+          <button id="close-doors" hidden>Close doors</button>
+          <button id="cockpit" hidden>Enter cockpit</button>
+          <button id="challenge">Start Challenge</button>
+          <button id="chase-option" aria-pressed="false">View · AR tabletop</button>
+        </div>
+        <div id="inside" hidden>
+          <strong>Virtual cockpit</strong>
+          <button id="view-seat">Passenger view</button>
+          <button id="ignite">Ignition</button>
+          <button id="outside">Exit cockpit</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="start">Play the ZEAL Challenge</button>
+        <button id="change-language" aria-controls="preferences" aria-expanded="false" hidden>Language</button>
+        <button id="place" hidden>Confirm area</button>
+        <button id="reset-placement" hidden aria-label="Reset size and angle">Reset</button>
+        <button id="retry-scan" hidden>Retry AR</button>
+        <button id="more-scan" hidden>Keep scanning</button>
+        
+        <button id="rescan" hidden>Rescan</button>
+        <button id="motion" hidden>Motion assist</button>
+        <button id="stop" hidden>Exit full screen</button>
+      </div>
+      <p class="safety">Stay aware of your surroundings while playing.</p>
+      <div class="links">
+      
+      <button id="forget" hidden>Clear preference</button>
+      </div>
+      <details id="review" hidden>
+        <summary>Review tools</summary>
+        <pre id="metrics"></pre>
+      </details>
+    </section>
+  </main>
+  </div>
+</body>
+</html>

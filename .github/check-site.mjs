@@ -238,11 +238,16 @@ if(release.drive781){
   assert.equal(Object.keys(release.drive781.files).filter(k=>k.endsWith('.wav')).length,33);
   verify(resolve(source,'v7-8-1-review'),release.drive781,output&&resolve(output,'v7-8-1-review'));
 }
+if(release.drive782){
+  assert.equal(Object.keys(release.drive782.files).filter(k=>k.endsWith('.wav')).length,33);
+  verify(resolve(source,'v7-8-2-review'),release.drive782,output&&resolve(output,'v7-8-2-review'));
+}
 function verify(source, { files, build }, output) {
 const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
 const coast=build.startsWith('ZEAL-3D-V7.7-TEST ');
+const v782=build.startsWith('ZEAL-3D-V7.8.2-TEST ');
 const v781=build.startsWith('ZEAL-3D-V7.8.1-TEST ');
-const v78=v781||build.startsWith('ZEAL-3D-V7.8-TEST ');
+const v78=v782||v781||build.startsWith('ZEAL-3D-V7.8-TEST ');
 const v73=v78||coast||test||build.startsWith('ZEAL-3D-V7.3 ');
 const v7=v73||build.startsWith('ZEAL-3D-V7 ');
 const game=v7||build.startsWith('ZEAL-3D-V4 ');
@@ -285,7 +290,8 @@ if(test){
   }
 }
 if(coast||v78){
-  assert.equal(build,v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
+  if(v782)approvedGameAssets['audio/night-drive.mp3']='0433f9455b0b891db3363e07b170be06481c54243b2aa79d38c77da7bbffe82d';
+  assert.equal(build,v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
   Object.assign(approvedGameAssets,v78?approved78:coastAudio);
   const fleet=entries.filter(([p])=>/^assets\/zeal-fleet-v77-[\w-]{8}\.webp$/.test(p));
