@@ -290,6 +290,7 @@ if(test){
   }
 }
 if(coast||v78){
+  if(v782)approvedGameAssets['audio/collect-zeal.mp3']='97dc6eb75062ff2e8005437348914a55ce8b9ab6b673e72117ff641c59738c9d';
   if(v782)approvedGameAssets['audio/night-drive.mp3']='0433f9455b0b891db3363e07b170be06481c54243b2aa79d38c77da7bbffe82d';
   assert.equal(build,v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
