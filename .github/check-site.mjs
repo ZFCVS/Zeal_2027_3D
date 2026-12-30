@@ -253,10 +253,16 @@ if(release.drive783){
   assert.equal(Object.keys(release.drive783.files).filter(k=>k.endsWith('.wav')).length,33);
   verify(resolve(source,'v7-8-3-review'),release.drive783,output&&resolve(output,'v7-8-3-review'));
 }
+if(release.drive784){
+  assert.ok(release.drive784.build.startsWith('ZEAL-3D-V7.8.4-TEST '));
+  assert.equal(Object.keys(release.drive784.files).filter(k=>k.endsWith('.wav')).length,33);
+  verify(resolve(source,'v7-8-4-review'),release.drive784,output&&resolve(output,'v7-8-4-review'));
+}
 function verify(source, { files, build }, output) {
 const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
 const coast=build.startsWith('ZEAL-3D-V7.7-TEST ');
-const v783=build.startsWith('ZEAL-3D-V7.8.3-TEST ');
+const v784=build.startsWith('ZEAL-3D-V7.8.4-TEST ');
+const v783=v784||build.startsWith('ZEAL-3D-V7.8.3-TEST ');
 const v782=v783||build.startsWith('ZEAL-3D-V7.8.2-TEST ');
 const v781=build.startsWith('ZEAL-3D-V7.8.1-TEST ');
 const v78=v782||v781||build.startsWith('ZEAL-3D-V7.8-TEST ');
@@ -304,7 +310,7 @@ if(test){
 if(coast||v78){
   if(v782)approvedGameAssets['audio/collect-zeal-paced.mp3']='04fb41efb2d26fe81efc6d032f4275ae6d80ceb55790fa0c2de10c481348450e';
   if(v782)approvedGameAssets['audio/steel-run.mp3']='a51cc9a3c2602c21f916c8de3ef1a0fcc19fc4e9d210fd9510009cec7ff12da5';
-  assert.equal(build,v783?release.drive783.build:v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
+  assert.equal(build,v784?release.drive784.build:v783?release.drive783.build:v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
   Object.assign(approvedGameAssets,v78?approved78:coastAudio);
   const fleet=entries.filter(([p])=>/^assets\/zeal-fleet-v77-[\w-]{8}\.webp$/.test(p));
@@ -333,6 +339,10 @@ if(v7){
     assert.equal(digest,hash,file);
     approvedGameAssets[file]=hash;
   }
+}
+if(v784){
+  approvedGameAssets['assets/ambattur-C8vlR1kj.webp']='2e573aa9e773774a34af49d9f20b25a623e7e493389591e24bb4cd90c7f13412';
+  approvedGameAssets['assets/postcard784-DEbgUVc9.webp']='03252ee2f5d38c1431b6212e906530909556b383826fc098ae95aa7304b73c49';
 }
 if(game)for(const [file,digest] of Object.entries(approvedGameAssets))assert.equal(files[file],digest,file);
 const xr8 = {
