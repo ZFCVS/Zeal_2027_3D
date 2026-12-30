@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TA06-A",
+    "language": "ta",
+    "line": "யோவ்! எங்க பாத்துட்டு ஓட்டுற?",
+    "event": "Direct impact",
+    "meaning": "Hey! Where are you looking while driving?",
+    "takes": [
+      {
+        "recordingId": "TA06-A-R2",
+        "take": "R2",
+        "version": "V7.8.6-R2",
+        "sha256": "a7017fe5153de5ce06eee1a8d3769ec1c6f0b18e59f575dbe430e6e92d6f632f",
+        "duration": 2.2
+      },
+      {
+        "recordingId": "TA06-A-R3",
+        "take": "R3",
+        "version": "V7.8.6-R3",
+        "sha256": "a40e620bb7876810a3f72b59887aae55934996590c03e4d30a140df1f9df62c0",
+        "duration": 1.767,
+        "revises": "TA06-A-R2"
+      }
+    ]
+  },
+  {
+    "id": "TA06-B",
+    "language": "ta",
+    "line": "யோவ்! என்னய்யா பண்ற?",
+    "event": "Near miss or minor contact",
+    "meaning": "Hey! What are you doing?",
+    "takes": [
+      {
+        "recordingId": "TA06-B-R2",
+        "take": "R2",
+        "version": "V7.8.6-R2",
+        "sha256": "d809d2833f8e2f952dd16dd2470d815f9eadec132271613aa801d89d7005f634",
+        "duration": 1.86
+      },
+      {
+        "recordingId": "TA06-B-R3",
+        "take": "R3",
+        "version": "V7.8.6-R3",
+        "sha256": "c70c70852d17ff4c0772711b05b5d67355329d060f09a02f402dc74849cb3dfd",
+        "duration": 1.661,
+        "revises": "TA06-B-R2"
+      }
+    ]
+  },
+  {
+    "id": "TA06-C",
+    "language": "ta",
+    "line": "என்னய்யா, இஷ்டத்துக்கு வண்டிய விடுற?",
+    "event": "Serious collision",
+    "meaning": "Why are you driving any way you like?",
+    "takes": [
+      {
+        "recordingId": "TA06-C-R1",
+        "take": "R1",
+        "version": "V7.8.6-R2",
+        "sha256": "1b3e99d15af658884f6251535ab305f40e93504232ae33dc864aff70ff0c404c",
+        "duration": 2.56
+      },
+      {
+        "recordingId": "TA06-C-R3",
+        "take": "R3",
+        "version": "V7.8.6-R3",
+        "sha256": "499f2a2fdfb4bc2f0ec8b24eb8dc159c64b9f00ebe0bba4b448968167d40b5ba",
+        "duration": 2.77825,
+        "revises": "TA06-C-R1"
+      }
+    ]
+  },
+  {
+    "id": "TA06-D",
+    "language": "ta",
+    "line": "யோவ்! எங்கய்யா குறுக்க வர்ற?",
+    "event": "Lane incursion only",
+    "meaning": "Hey! Why are you cutting across me?",
+    "takes": [
+      {
+        "recordingId": "TA06-D-R1",
+        "take": "R1",
+        "version": "V7.8.6-R2",
+        "sha256": "616780db1ea5b738278c488688c28c6b6aadbb8fe4efc2d39b7ae9d474bd0100",
+        "duration": 2.235
+      },
+      {
+        "recordingId": "TA06-D-R3",
+        "take": "R3",
+        "version": "V7.8.6-R3",
+        "sha256": "323ab398e83342b96cdfd88aa9531dba8a9122a9fb5bca6d5a85eed9af500340",
+        "duration": 2.025,
+        "revises": "TA06-D-R1"
+      }
+    ]
+  }
+]

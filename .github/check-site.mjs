@@ -258,10 +258,52 @@ if(release.drive784){
   assert.equal(Object.keys(release.drive784.files).filter(k=>k.endsWith('.wav')).length,33);
   verify(resolve(source,'v7-8-4-review'),release.drive784,output&&resolve(output,'v7-8-4-review'));
 }
+if(release.drive786){
+  assert.equal(release.production.from,'v7-8-3-review');
+  assert.ok(release.drive786.build.startsWith('ZEAL-3D-V7.8.6-REVIEW '));
+  assert.equal(Object.keys(release.drive786.files).filter(n=>n.endsWith('.wav')).length,35);
+  verify(resolve(source,'v7-8-6-review'),release.drive786,output&&resolve(output,'v7-8-6-review'));
+  const folder='v7-8-6-audio-review';
+  const files=release.listen786.files;
+  const names=new Set(['index.html','review.js','review.css','lines.json','medium.woff2','zf.png']);
+  const prefixes=['A-R2','B-R2','C-R1','D-R1'];
+  for(const prefix of prefixes)for(const id of [prefix,prefix[0]+'-R3']){
+    for(const ext of ['.mp3','.wav'])names.add('TA06-'+id+ext);
+  }
+  assert.deepEqual(new Set(Object.keys(files)),names);
+  const manifest=JSON.parse(readFileSync(resolve(source,folder,'lines.json'),'utf8'));
+  assert.equal(manifest.length,4);
+  for(const [i,d] of manifest.entries()){
+    assert.equal(d.language,'ta');
+    assert.equal(d.takes.length,2);
+    const [existing,variant]=d.takes;
+    assert.equal(existing.recordingId,'TA06-'+prefixes[i]);
+    assert.equal(variant.recordingId,'TA06-'+prefixes[i][0]+'-R3');
+    for(const t of d.takes){
+      assert.equal(t.sha256,files[t.recordingId+'.wav']);
+      assert.deepEqual(Object.keys(t).filter(k=>!['recordingId','version','take','duration','sha256','revises'].includes(k)),[]);
+    }
+    assert.equal(release.drive786.files['audio/'+existing.recordingId+'-'+existing.sha256.slice(0,10)+'.wav'],existing.sha256);
+    assert.ok(!Object.values(release.drive786.files).includes(variant.sha256));
+  }
+  if(output)mkdirSync(resolve(output,folder));
+  for(const file of names){
+    const p=resolve(source,folder,file);
+    assert.equal(realpathSync(p),resolve(realpathSync(source),folder,file));
+    assert.ok(lstatSync(p).isFile());
+    const data=readFileSync(p);
+    assert.equal(createHash('sha256').update(data).digest('hex'),files[file]);
+    if(file.endsWith('.wav'))assert.equal(data.toString('ascii',0,4),'RIFF');
+    if(file.endsWith('.mp3'))assert.equal(data.toString('ascii',0,3),'ID3');
+    if(output)writeFileSync(resolve(output,folder,file),data,{flag:'wx'});
+  }
+  console.log('V7.8.6 Tamil comparison files verified',names.size);
+}
 function verify(source, { files, build }, output) {
 const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
 const coast=build.startsWith('ZEAL-3D-V7.7-TEST ');
-const v784=build.startsWith('ZEAL-3D-V7.8.4-TEST ');
+const v786=build.startsWith('ZEAL-3D-V7.8.6-REVIEW ');
+const v784=v786||build.startsWith('ZEAL-3D-V7.8.4-TEST ');
 const v783=v784||build.startsWith('ZEAL-3D-V7.8.3-TEST ');
 const v782=v783||build.startsWith('ZEAL-3D-V7.8.2-TEST ');
 const v781=build.startsWith('ZEAL-3D-V7.8.1-TEST ');
@@ -310,7 +352,7 @@ if(test){
 if(coast||v78){
   if(v782)approvedGameAssets['audio/collect-zeal-paced.mp3']='04fb41efb2d26fe81efc6d032f4275ae6d80ceb55790fa0c2de10c481348450e';
   if(v782)approvedGameAssets['audio/steel-run.mp3']='a51cc9a3c2602c21f916c8de3ef1a0fcc19fc4e9d210fd9510009cec7ff12da5';
-  assert.equal(build,v784?release.drive784.build:v783?release.drive783.build:v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
+  assert.equal(build,v786?release.drive786.build:v784?release.drive784.build:v783?release.drive783.build:v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
   Object.assign(approvedGameAssets,v78?approved78:coastAudio);
   const fleet=entries.filter(([p])=>/^assets\/zeal-fleet-v77-[\w-]{8}\.webp$/.test(p));
@@ -343,6 +385,15 @@ if(v7){
 if(v784){
   approvedGameAssets['assets/ambattur-C8vlR1kj.webp']='2e573aa9e773774a34af49d9f20b25a623e7e493389591e24bb4cd90c7f13412';
   approvedGameAssets['assets/postcard784-DEbgUVc9.webp']='03252ee2f5d38c1431b6212e906530909556b383826fc098ae95aa7304b73c49';
+}
+if(v786){
+  for(const file of Object.keys(approvedGameAssets))if(/^audio\/TA0[12]-Street-|^assets\/ambattur-/.test(file))delete approvedGameAssets[file];
+  Object.assign(approvedGameAssets,{
+  "audio/TA06-A-R2-a7017fe515.wav": "a7017fe5153de5ce06eee1a8d3769ec1c6f0b18e59f575dbe430e6e92d6f632f",
+  "audio/TA06-B-R2-d809d2833f.wav": "d809d2833f8e2f952dd16dd2470d815f9eadec132271613aa801d89d7005f634",
+  "audio/TA06-C-R1-1b3e99d15a.wav": "1b3e99d15af658884f6251535ab305f40e93504232ae33dc864aff70ff0c404c",
+  "audio/TA06-D-R1-616780db1e.wav": "616780db1ea5b738278c488688c28c6b6aadbb8fe4efc2d39b7ae9d474bd0100"
+});
 }
 if(game)for(const [file,digest] of Object.entries(approvedGameAssets))assert.equal(files[file],digest,file);
 const xr8 = {
