@@ -386,7 +386,8 @@ if(v7){
 }
 if(v784){
   approvedGameAssets['assets/ambattur-C8vlR1kj.webp']='2e573aa9e773774a34af49d9f20b25a623e7e493389591e24bb4cd90c7f13412';
-  approvedGameAssets['assets/postcard784-DEbgUVc9.webp']='03252ee2f5d38c1431b6212e906530909556b383826fc098ae95aa7304b73c49';
+  if(v786)approvedGameAssets['assets/postcard786-Btko7EH3.webp']='8e54af6afc71229bac39cfd49880174b96fd3bae72d04f69ee1326cf8aca2b6c';
+  else approvedGameAssets['assets/postcard784-DEbgUVc9.webp']='03252ee2f5d38c1431b6212e906530909556b383826fc098ae95aa7304b73c49';
 }
 if(v786){
   for(const file of Object.keys(approvedGameAssets))if(/^audio\/TA0[12]-Street-|^assets\/ambattur-/.test(file))delete approvedGameAssets[file];
