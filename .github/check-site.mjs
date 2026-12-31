@@ -283,7 +283,9 @@ if(release.drive786){
       assert.equal(t.sha256,files[t.recordingId+'.wav']);
       assert.deepEqual(Object.keys(t).filter(k=>!['recordingId','version','take','duration','sha256','revises'].includes(k)),[]);
     }
-    assert.equal(release.drive786.files['audio/'+existing.recordingId+'-'+existing.sha256.slice(0,10)+'.wav'],existing.sha256);
+    const selected=["audio/TA06-A-R4-7cfffc2c45.wav","audio/TA06-B-R4-3bc1b8c60d.wav","audio/TA06-C-R1-1b3e99d15a.wav","audio/TA06-D-R4-6bf13b27cb.wav"][i];
+    assert.ok(release.drive786.files[selected],selected);
+    assert.equal(Object.values(release.drive786.files).includes(existing.sha256),i===2);
     assert.ok(!Object.values(release.drive786.files).includes(variant.sha256));
   }
   if(output)mkdirSync(resolve(output,folder));
@@ -389,10 +391,10 @@ if(v784){
 if(v786){
   for(const file of Object.keys(approvedGameAssets))if(/^audio\/TA0[12]-Street-|^assets\/ambattur-/.test(file))delete approvedGameAssets[file];
   Object.assign(approvedGameAssets,{
-  "audio/TA06-A-R2-a7017fe515.wav": "a7017fe5153de5ce06eee1a8d3769ec1c6f0b18e59f575dbe430e6e92d6f632f",
-  "audio/TA06-B-R2-d809d2833f.wav": "d809d2833f8e2f952dd16dd2470d815f9eadec132271613aa801d89d7005f634",
+  "audio/TA06-A-R4-7cfffc2c45.wav": "7cfffc2c45346cf9e108267636c6d7e332af357d8a4bf84525f8d376c5c5853c",
+  "audio/TA06-B-R4-3bc1b8c60d.wav": "3bc1b8c60dea743a8b8ebdfed7ed26a4e206f7ad2ae714b726010ef4db3087b8",
   "audio/TA06-C-R1-1b3e99d15a.wav": "1b3e99d15af658884f6251535ab305f40e93504232ae33dc864aff70ff0c404c",
-  "audio/TA06-D-R1-616780db1e.wav": "616780db1ea5b738278c488688c28c6b6aadbb8fe4efc2d39b7ae9d474bd0100"
+  "audio/TA06-D-R4-6bf13b27cb.wav": "6bf13b27cbad3b5fd8f1e0f6b04e9c2e4016f54d3e7fcb86a57dd39e69d9f4b1"
 });
 }
 if(game)for(const [file,digest] of Object.entries(approvedGameAssets))assert.equal(files[file],digest,file);
