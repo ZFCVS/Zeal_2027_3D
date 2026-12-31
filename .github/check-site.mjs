@@ -56,10 +56,12 @@ const coastAudio={
   "audio/leadership-theme.wav": "5fd7a72e0a887504428ec009e1132a75c2db61eafac884662d93990bfa0b0602"
 };
 if (release.production) {
-  assert.deepEqual(release.production, { from: 'v7-8-3-review' });
-  assert.ok(release.drive783.build.startsWith('ZEAL-3D-V7.8.3-TEST '));
+  assert.deepEqual(release.production, { from: 'v7-8-6-review' });
+  // Keep the employee release pinned to the approved file list and checksums.
+  assert.equal(createHash('sha256').update(JSON.stringify(release.drive786)).digest('hex'),
+    '83f1cc5a93d28934cdddb17f96b5f2b8f77bae5083afafc143cfd2dd7e2946d3');
   verify(source, release);
-  verify(resolve(source, release.production.from), release.drive783, output);
+  verify(resolve(source, release.production.from), release.drive786, output);
 } else {
   verify(source, release, output);
 }
@@ -259,7 +261,7 @@ if(release.drive784){
   verify(resolve(source,'v7-8-4-review'),release.drive784,output&&resolve(output,'v7-8-4-review'));
 }
 if(release.drive786){
-  assert.equal(release.production.from,'v7-8-3-review');
+  assert.equal(release.production.from,'v7-8-6-review');
   assert.ok(release.drive786.build.startsWith('ZEAL-3D-V7.8.6-REVIEW '));
   assert.equal(Object.keys(release.drive786.files).filter(n=>n.endsWith('.wav')).length,35);
   verify(resolve(source,'v7-8-6-review'),release.drive786,output&&resolve(output,'v7-8-6-review'));
