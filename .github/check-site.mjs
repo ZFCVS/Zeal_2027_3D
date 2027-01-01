@@ -303,7 +303,14 @@ if(release.drive786){
   }
   console.log('V7.8.6 Tamil comparison files verified',names.size);
 }
-function verify(source, { files, build }, output) {
+// Standalone gameplay review. The employee release continues to use the pinned drive786 entry.
+if(release.drive786R7){
+  const dir='v7-8-6-r7-review';
+  assert.equal(createHash('sha256').update(JSON.stringify(release.drive786R7)).digest('hex'),
+    'ff84306a1e0545c022eb91ccb4c02ced6fde297d03c59ce29ff18174feb0f489');
+  verify(resolve(source,dir),release.drive786R7,output&&resolve(output,dir),true);
+}
+function verify(source, { files, build }, output, r7=false) {
 const test=build.startsWith('ZEAL-3D-V7.5-TEST ');
 const coast=build.startsWith('ZEAL-3D-V7.7-TEST ');
 const v786=build.startsWith('ZEAL-3D-V7.8.6-REVIEW ');
@@ -356,7 +363,7 @@ if(test){
 if(coast||v78){
   if(v782)approvedGameAssets['audio/collect-zeal-paced.mp3']='04fb41efb2d26fe81efc6d032f4275ae6d80ceb55790fa0c2de10c481348450e';
   if(v782)approvedGameAssets['audio/steel-run.mp3']='a51cc9a3c2602c21f916c8de3ef1a0fcc19fc4e9d210fd9510009cec7ff12da5';
-  assert.equal(build,v786?release.drive786.build:v784?release.drive784.build:v783?release.drive783.build:v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
+  assert.equal(build,r7?release.drive786R7.build:v786?release.drive786.build:v784?release.drive784.build:v783?release.drive783.build:v782?release.drive782.build:v781?release.drive781.build:v78?release.drive78.build:release.coastTest.drive.build);
   for(const k of Object.keys(approvedGameAssets))if(k.startsWith('audio/road/'))delete approvedGameAssets[k];
   Object.assign(approvedGameAssets,v78?approved78:coastAudio);
   const fleet=entries.filter(([p])=>/^assets\/zeal-fleet-v77-[\w-]{8}\.webp$/.test(p));
@@ -393,7 +400,11 @@ if(v784){
 }
 if(v786){
   for(const file of Object.keys(approvedGameAssets))if(/^audio\/TA0[12]-Street-|^assets\/ambattur-/.test(file))delete approvedGameAssets[file];
-  Object.assign(approvedGameAssets,{
+  Object.assign(approvedGameAssets,r7?{
+  "audio/TA06-A-R7-657c8cf902.wav": "657c8cf902459a2a4204a7d4973ff563aebc585767d530bc03df5a0c12bb67ae",
+  "audio/TA06-E-R6-2bd833fa40.wav": "2bd833fa40f8534db7b3e0c2c50f8b29b72cd0ae14c66247a94bf3b06f9d9386",
+  "audio/TA06-F-R6-c5ccee62a8.wav": "c5ccee62a88feeb107cd1cb42e47b4807f4d81615fd90fd316443de5c77887e9"
+}:{
   "audio/TA06-A-R4-7cfffc2c45.wav": "7cfffc2c45346cf9e108267636c6d7e332af357d8a4bf84525f8d376c5c5853c",
   "audio/TA06-B-R4-3bc1b8c60d.wav": "3bc1b8c60dea743a8b8ebdfed7ed26a4e206f7ad2ae714b726010ef4db3087b8",
   "audio/TA06-C-R1-1b3e99d15a.wav": "1b3e99d15af658884f6251535ab305f40e93504232ae33dc864aff70ff0c404c",
